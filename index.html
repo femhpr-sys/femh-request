@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>請託登記｜亞東醫院公關室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== 莫蘭迪色系 ===== */
+  :root {
+    color-scheme: light;
+    --bg: #f1eee9; --side: #e9e4dd; --surface: #fcfbf9; --field: #f6f3ee;
+    --ink: #3b3834; --ink-2: #6e6961; --ink-3: #9a948b;
+    --line: #e5e0d8; --line-2: #d4cdc2;
+    --accent: #5f7383; --accent-2: #4d5f6d; --accent-wash: #e5eaed; --on-accent: #ffffff;
+    --series: #6f8798; --series-rgb: 111, 135, 152;
+    --ok: #56704f; --ok-wash: #e4eadf; --warn: #94703f; --warn-wash: #f3eadc; --bad: #9b5f57; --bad-wash: #f3e3df;
+    --seal: #b27a6e;
+    --c1: #7d93a6; --c2: #a3a78f; --c3: #c4a28f; --c4: #9d8ca8; --c5: #c09a9a; --c6: #8fa79c; --c7: #b2aaa0;
+    --shadow: 0 1px 2px rgba(59, 56, 52, .04), 0 8px 24px rgba(59, 56, 52, .06);
+    --radius: 16px;
+    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #1e1c1a; --side: #24211f; --surface: #2a2724; --field: #312e2a;
+      --ink: #ebe6df; --ink-2: #b3aca2; --ink-3: #847d74;
+      --line: #3a3632; --line-2: #4a4540;
+      --accent: #a5b6c3; --accent-2: #c0ced8; --accent-wash: #343b41; --on-accent: #1d2226;
+      --series: #93a9b9; --series-rgb: 147, 169, 185;
+      --ok: #aac3a4; --ok-wash: #2f392d; --warn: #d8b78d; --warn-wash: #3d3326; --bad: #dba59c; --bad-wash: #41302c;
+      --seal: #c48d82;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1e1c1a; --side: #24211f; --surface: #2a2724; --field: #312e2a;
+    --ink: #ebe6df; --ink-2: #b3aca2; --ink-3: #847d74;
+    --line: #3a3632; --line-2: #4a4540;
+    --accent: #a5b6c3; --accent-2: #c0ced8; --accent-wash: #343b41; --on-accent: #1d2226;
+    --series: #93a9b9; --series-rgb: 147, 169, 185;
+    --ok: #aac3a4; --ok-wash: #2f392d; --warn: #d8b78d; --warn-wash: #3d3326; --bad: #dba59c; --bad-wash: #41302c;
+    --seal: #c48d82;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .num { font-variant-numeric: tabular-nums; }
+  svg { flex: none; }
+
+  .seal { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--seal); color: #fff; font-weight: 700; font-size: 19px; flex: none; }
+
+  /* ===== 登入 ===== */
+  #login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+  .login-card { width: min(380px, 100%); background: var(--surface); border-radius: 22px; padding: 38px 30px 30px; box-shadow: var(--shadow); text-align: center; }
+  .login-card .seal { width: 56px; height: 56px; font-size: 30px; border-radius: 16px; margin: 0 auto 16px; }
+  .login-card h1 { margin: 0; font-size: 24px; letter-spacing: .1em; font-weight: 700; }
+  .login-card p { margin: 4px 0 26px; color: var(--ink-3); font-size: 14px; letter-spacing: .05em; }
+  .login-card input { text-align: center; font-size: 20px; letter-spacing: .3em; padding: 12px; }
+  .login-card .btn { width: 100%; margin-top: 14px; padding: 12px; font-size: 16px; }
+  .login-err { color: var(--bad); font-size: 14px; min-height: 22px; margin-top: 10px; }
+
+  /* ===== 外框：左側導覽 ===== */
+  .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+  .side { background: var(--side); padding: 22px 16px; display: flex; flex-direction: column; gap: 26px; position: sticky; top: 0; height: 100vh; }
+  .brand { display: flex; align-items: center; gap: 11px; padding: 0 6px; }
+  .brand b { display: block; font-size: 18px; letter-spacing: .08em; line-height: 1.3; }
+  .brand small { display: block; color: var(--ink-3); font-size: 12px; letter-spacing: .05em; }
+  nav.tabs { display: flex; flex-direction: column; gap: 4px; }
+  nav.tabs button { display: flex; align-items: center; gap: 12px; border: 0; background: none; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: var(--ink-2); cursor: pointer; text-align: left; }
+  nav.tabs button svg { width: 19px; height: 19px; opacity: .8; }
+  nav.tabs button:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); color: var(--ink); }
+  nav.tabs button[aria-current="page"] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+  nav.tabs button[aria-current="page"] svg { color: var(--accent); opacity: 1; }
+  .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+  .user-chip { display: flex; align-items: center; gap: 10px; border: 0; background: var(--surface); border-radius: 14px; padding: 10px 12px; cursor: pointer; text-align: left; }
+  .user-chip .av { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-wash); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+  .user-chip b { display: block; font-size: 14px; font-weight: 500; }
+  .user-chip small { display: block; font-size: 12px; color: var(--ink-3); }
+  .side-icons { display: flex; gap: 4px; padding: 0 4px; }
+  .icon-btn { border: 0; background: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; color: var(--ink-2); text-decoration: none; }
+  .icon-btn:hover { background: var(--surface); color: var(--ink); }
+  .icon-btn svg { width: 18px; height: 18px; }
+
+  main { padding: 30px 36px 60px; min-width: 0; max-width: 1320px; width: 100%; }
+  .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .view-head h2 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: .04em; }
+  .view-head p { margin: 4px 0 0; color: var(--ink-3); font-size: 14px; }
+
+  .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .card-pad { padding: 22px 24px; }
+  .card h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .card .sub { margin: 2px 0 16px; color: var(--ink-3); font-size: 13px; }
+
+  /* ===== 表單元件 ===== */
+  label.f, .f { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .f > span, .f-label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+  .req::after { content: " *"; color: var(--seal); }
+  input[type=text], input[type=date], input[type=password], input[type=search], select, textarea {
+    border: 1px solid transparent; background: var(--field); border-radius: 10px; padding: 10px 12px; width: 100%; min-width: 0; outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); }
+  textarea { resize: vertical; min-height: 46px; line-height: 1.6; }
+  input:hover, select:hover, textarea:hover { border-color: var(--line-2); }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-wash); }
+  select { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a948b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; cursor: pointer; }
+  .btn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 10px; padding: 9px 18px; cursor: pointer; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn:hover { background: var(--field); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
+  .btn.danger { color: var(--bad); border-color: transparent; background: none; }
+  .btn.danger:hover { background: var(--bad-wash); }
+  .btn.ghost { border-color: transparent; background: none; color: var(--accent); }
+  .btn.ghost:hover { background: var(--accent-wash); }
+  .btn:disabled { opacity: .55; cursor: progress; }
+  .btn.sm { padding: 6px 12px; font-size: 13px; }
+
+  /* 已回覆勾選 */
+  .check { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border-radius: 10px; background: var(--field); cursor: pointer; user-select: none; border: 1px solid transparent; width: fit-content; }
+  .check:hover { border-color: var(--line-2); }
+  .check input { position: absolute; opacity: 0; pointer-events: none; }
+  .check .box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--line-2); display: grid; place-items: center; background: var(--surface); transition: all .15s; }
+  .check .box svg { width: 13px; height: 13px; opacity: 0; color: #fff; }
+  .check input:checked + .box { background: var(--ok); border-color: var(--ok); }
+  .check input:checked + .box svg { opacity: 1; }
+  .check input:focus-visible + .box { box-shadow: 0 0 0 3px var(--accent-wash); }
+  .check .lbl { font-weight: 500; }
+  .check:has(input:checked) { background: var(--ok-wash); }
+  .check:has(input:checked) .lbl { color: var(--ok); }
+
+  /* 登記表單 */
+  .rec-form { display: flex; flex-direction: column; }
+  .fsec { padding: 22px 26px; border-top: 1px solid var(--line); }
+  .fsec:first-child { border-top: 0; }
+  .fsec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .fsec-head i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-wash); color: var(--accent); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .fsec-head b { font-size: 15px; letter-spacing: .04em; }
+  .fgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 16px; }
+  .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c6 { grid-column: 1 / -1; }
+  .unit-hint { font-size: 12.5px; color: var(--ink-3); min-height: 18px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .type-hint { font-size: 12px; color: var(--ink-3); }
+  .form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 18px 26px; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--field) 50%, var(--surface)); border-radius: 0 0 var(--radius) var(--radius); }
+  .form-actions .grow { flex: 1; }
+  .kbd-hint { font-size: 12px; color: var(--ink-3); }
+  .meta { font-size: 12.5px; color: var(--ink-3); padding: 0 26px 18px; }
+
+  /* 單位自動完成 */
+  .combo { position: relative; }
+  .combo-list { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); max-height: 300px; overflow: auto; padding: 6px; }
+  .combo-opt { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .combo-opt[aria-selected="true"], .combo-opt:hover { background: var(--accent-wash); }
+  .combo-opt .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .combo-opt .al { color: var(--ink-3); font-size: 12px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; padding: 2px 10px; border-radius: 999px; background: var(--field); color: var(--ink-2); white-space: nowrap; }
+  .tag.cat::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--c7)); }
+
+  /* 處理進度標籤 */
+  .st { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; padding: 2px 10px 2px 8px; border-radius: 999px; white-space: nowrap; font-weight: 500; }
+  .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .st-ok { background: var(--ok-wash); color: var(--ok); }
+  .st-wait { background: var(--warn-wash); color: var(--warn); }
+
+  /* ===== 登記頁 ===== */
+  .new-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; align-items: start; }
+  .aside { display: flex; flex-direction: column; gap: 18px; }
+  .mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .mini-kpi { background: var(--surface); border: 0; border-radius: 14px; padding: 14px 14px 12px; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
+  .mini-kpi:hover { outline: 2px solid var(--accent-wash); }
+  .mini-kpi b { display: block; font-size: 26px; line-height: 1.15; font-weight: 700; }
+  .mini-kpi span { font-size: 12.5px; color: var(--ink-3); }
+  .mini-kpi.warn b { color: var(--warn); }
+  .list-mini { display: flex; flex-direction: column; }
+  .list-mini button { all: unset; display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; padding: 11px 4px; border-top: 1px solid var(--line); cursor: pointer; }
+  .list-mini button:first-child { border-top: 0; padding-top: 2px; }
+  .list-mini button:hover .t1 { color: var(--accent); }
+  .list-mini .t1 { font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list-mini .t2 { font-size: 12.5px; color: var(--ink-3); grid-column: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list-mini .st { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+  .history { background: color-mix(in srgb, var(--warn-wash) 70%, var(--surface)); }
+  .history h3 { display: flex; align-items: center; gap: 8px; }
+  .empty { color: var(--ink-3); font-size: 14px; padding: 6px 0; }
+
+  /* ===== 紀錄頁 ===== */
+  .filters { display: grid; grid-template-columns: minmax(170px, 1.6fr) repeat(5, minmax(0, 1fr)) auto; gap: 10px; align-items: end; padding: 18px 20px; }
+  /* 病患與請託事項：一排 */
+  .frow { display: flex; gap: 16px; }
+  .frow > .f { flex: 1 1 0; }
+  .frow > .f-other { flex: 1.3 1 0; }
+  .filters .f > span { font-size: 12px; }
+  .filters select, .filters input { padding: 8px 10px; font-size: 14px; }
+  .filters select { padding-right: 28px; background-position: right 9px center; }
+  .list-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .list-bar b { font-size: 15px; }
+  .tbl-wrap { overflow-x: auto; }
+  table.rec { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.rec th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--ink-3); padding: 10px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; background: color-mix(in srgb, var(--field) 50%, var(--surface)); }
+  table.rec td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.rec tbody tr { cursor: pointer; transition: background .1s; }
+  table.rec tbody tr:hover td { background: color-mix(in srgb, var(--field) 70%, var(--surface)); }
+  table.rec .clip { max-width: 240px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  table.rec .muted { color: var(--ink-3); font-size: 12.5px; margin-top: 2px; }
+  .pager { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 16px; color: var(--ink-2); font-size: 14px; }
+
+  /* ===== 統計頁 ===== */
+  .stat-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .stat-controls .f { min-width: 120px; }
+  .stat-controls select { background-color: var(--surface); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi { padding: 18px 20px; }
+  .kpi .l { font-size: 13px; color: var(--ink-2); }
+  .kpi .v { font-size: 34px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+  .kpi .d { font-size: 12.5px; color: var(--ink-3); }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .stat-grid .wide { grid-column: 1 / -1; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .seg { display: inline-flex; background: var(--field); border-radius: 10px; padding: 3px; flex: none; }
+  .seg button { border: 0; background: none; padding: 5px 12px; font-size: 13px; cursor: pointer; color: var(--ink-2); border-radius: 8px; }
+  .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+
+  .bars { display: flex; flex-direction: column; gap: 2px; }
+  .bar-row { all: unset; display: grid; grid-template-columns: minmax(90px, 38%) 1fr 46px 50px; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .bar-row:hover { background: var(--field); }
+  .bar-row:focus-visible { outline: 2px solid var(--accent); }
+  .bar-row .lb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-row .lb small { color: var(--ink-3); margin-left: 5px; }
+  .bar-row .tr { height: 12px; position: relative; }
+  .bar-row .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--series); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar-row .v { text-align: right; font-weight: 500; }
+  .bar-row .p { text-align: right; color: var(--ink-3); font-size: 12.5px; }
+  .more-btn { margin-top: 8px; }
+
+  .cols { position: relative; height: 220px; margin: 8px 0 0 34px; }
+  .cols .grid { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line); }
+  .cols .grid span { position: absolute; left: -34px; top: -9px; width: 28px; text-align: right; font-size: 11.5px; color: var(--ink-3); }
+  .cols .grid.base { border-top: 1px solid var(--line-2); }
+  .cols-in { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; }
+  .col { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; cursor: pointer; min-width: 0; }
+  .col .b { width: min(70%, 34px); background: var(--series); border-radius: 4px 4px 0 0; }
+  .col:hover .b { background: color-mix(in srgb, var(--series) 70%, var(--ink)); }
+  .col-labels { display: flex; gap: 2px; margin: 6px 0 0 34px; }
+  .col-labels span { flex: 1; text-align: center; font-size: 11.5px; color: var(--ink-3); min-width: 0; white-space: nowrap; }
+
+  table.heat { border-collapse: separate; border-spacing: 3px; font-size: 13px; width: 100%; }
+  table.heat th { font-weight: 500; color: var(--ink-2); padding: 4px 6px; font-size: 12.5px; }
+  table.heat thead th { white-space: nowrap; text-align: center; vertical-align: bottom; }
+  table.heat tbody th { text-align: left; white-space: nowrap; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  table.heat td { text-align: center; padding: 6px 4px; border-radius: 6px; min-width: 42px; }
+  table.heat td.z { color: var(--ink-3); background: color-mix(in srgb, var(--field) 60%, transparent); }
+  table.heat td.tot, table.heat th.tot { font-weight: 700; color: var(--ink); background: none; }
+  table.plain { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table.plain th, table.plain td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  table.plain th { font-weight: 500; color: var(--ink-3); font-size: 12.5px; white-space: nowrap; }
+  table.plain td.n, table.plain th.n { text-align: right; }
+
+  #tip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 13px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); }
+
+  /* ===== 匯入 ===== */
+  .imp-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .imp-grid textarea { min-height: 200px; font-size: 13px; font-family: Consolas, "Microsoft JhengHei", monospace; white-space: pre; }
+  .steps { margin: 0 0 16px; padding-left: 20px; color: var(--ink-2); font-size: 14px; }
+  .steps li { margin: 3px 0; }
+  .pv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
+  .pv-chips .tag { font-size: 13px; padding: 3px 11px; }
+  .pv-scroll { max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .pv-scroll table.plain th { position: sticky; top: 0; background: var(--surface); }
+  .notice { border-radius: 12px; padding: 12px 16px; font-size: 14px; background: var(--warn-wash); }
+  .notice.ok { background: var(--ok-wash); }
+
+  /* ===== 對話框、提示 ===== */
+  dialog { border: 0; border-radius: 20px; padding: 0; width: min(880px, calc(100vw - 24px)); max-height: calc(100vh - 32px); background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgba(0, 0, 0, .25); }
+  dialog::backdrop { background: rgba(40, 36, 32, .4); }
+  .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 26px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+  .dlg-head h3 { margin: 0; font-size: 17px; }
+  .dlg-body { padding: 20px 26px 24px; }
+  #editHost .rec-form .fsec:first-child { padding-top: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span { display: inline-block; background: var(--field); border-radius: 999px; padding: 7px 16px; font-size: 14px; cursor: pointer; user-select: none; border: 1px solid transparent; }
+  .chip span:hover { border-color: var(--line-2); }
+  .chip input:checked + span { background: var(--accent); color: var(--on-accent); }
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 80; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .toast { background: var(--ink); color: var(--bg); padding: 11px 20px; border-radius: 12px; font-size: 14px; box-shadow: var(--shadow); max-width: 90vw; }
+  .toast.err { background: var(--bad); color: #fff; }
+  .loading { display: grid; place-items: center; min-height: 50vh; color: var(--ink-3); }
+
+  /* ===== 窄螢幕 ===== */
+  table.rec td[data-k="unit"] { min-width: 160px; }
+  table.rec td[data-k="category"] { min-width: 110px; }
+  .unit-hint:empty { display: none; }
+  @media (max-width: 1100px) {
+    .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .filters .f-q { grid-column: 1 / -1; }
+  }
+  @media (max-width: 1040px) {
+    .new-grid, .imp-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .shell { display: block; }
+    .side { position: sticky; top: 0; z-index: 20; height: auto; flex-direction: row; align-items: center; padding: 10px 16px; gap: 10px; border-bottom: 1px solid var(--line); }
+    .brand small { display: none; }
+    .brand .seal { width: 32px; height: 32px; font-size: 17px; }
+    nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; flex-direction: row; gap: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+    nav.tabs button { flex: 1; flex-direction: column; gap: 2px; font-size: 11.5px; padding: 6px 2px; text-align: center; }
+    nav.tabs button[aria-current="page"] { box-shadow: none; background: var(--accent-wash); }
+    .side-foot { margin: 0 0 0 auto; flex-direction: row; align-items: center; gap: 4px; }
+    .user-chip { padding: 4px 10px 4px 4px; border-radius: 999px; }
+    .user-chip .av { width: 28px; height: 28px; font-size: 13px; }
+    .user-chip small { display: none; }
+    main { padding: 20px 16px 96px; }
+    .view-head h2 { font-size: 22px; }
+  }
+  @media (max-width: 640px) {
+    .card-pad { padding: 18px; }
+    .fsec { padding: 18px; }
+    .form-actions { padding: 16px 18px; }
+    .meta { padding: 0 18px 16px; }
+    .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+    .frow { flex-wrap: wrap; gap: 14px 12px; }
+    .frow > .f { flex: 1 1 calc(50% - 6px); }
+    .frow > .f:nth-child(n+3) { flex-basis: 100%; }
+    .c2, .c3 { grid-column: span 1; } .c4, .c6, .wide-m { grid-column: 1 / -1; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }
+    .kpi .v { font-size: 26px; }
+    .side-icons .icon-btn { width: 32px; }
+    #sheetLink { display: none; }
+    table.rec thead { display: none; }
+    table.rec, table.rec tbody, table.rec tr, table.rec td { display: block; }
+    table.rec tr { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; }
+    table.rec td { border: 0; padding: 0; }
+    table.rec td[data-k="date"] { grid-column: 1; color: var(--ink-3); font-size: 13px; }
+    table.rec td[data-k="status"] { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+    table.rec td[data-k="unit"] { grid-column: 1; font-weight: 500; }
+    table.rec td[data-k="contact"], table.rec td[data-k="owner"] { display: none; }
+    table.rec td[data-k="patient"], table.rec td[data-k="category"], table.rec td[data-k="result"] { grid-column: 1 / -1; }
+    table.rec .clip { max-width: none; }
+    .bar-row { grid-template-columns: minmax(80px, 40%) 1fr 38px; }
+    .bar-row .p { display: none; }
+    .cols { height: 180px; }
+  }
+  @media print {
+    .side, .stat-controls .btn, .more-btn, #toast, .seg { display: none !important; }
+    .shell { display: block; }
+    body { background: #fff; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    main { padding: 0; max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 登入 -->
+<div id="login">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="seal" aria-hidden="true">託</div>
+    <h1>請託登記</h1>
+    <p>亞東醫院 公關室</p>
+    <label class="f"><span>通行碼</span>
+      <input type="password" id="passInput" inputmode="numeric" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit" id="loginBtn">進入</button>
+    <div class="login-err" id="loginErr" role="alert"></div>
+  </form>
+</div>
+
+<!-- 主畫面 -->
+<div id="app" class="shell" hidden>
+  <aside class="side">
+    <div class="brand"><span class="seal" aria-hidden="true">託</span><div><b>請託登記</b><small>亞東醫院 公關室</small></div></div>
+    <nav class="tabs" aria-label="功能">
+      <button data-view="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>登記請託</span></button>
+      <button data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>請託紀錄</span></button>
+      <button data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-8"/></svg><span>統計分析</span></button>
+      <button data-view="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg><span>匯入整理</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="user-chip" id="userChip" title="切換承辦人"><span class="av" id="userAv">?</span><span><b id="userName">未選擇</b><small>點一下切換</small></span></button>
+      <div class="side-icons">
+        <button class="icon-btn" id="refreshBtn" title="重新載入資料" aria-label="重新載入資料"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+        <a class="icon-btn" id="sheetLink" target="_blank" rel="noopener" title="開啟試算表" aria-label="開啟試算表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></a>
+        <button class="icon-btn" id="logoutBtn" title="登出" aria-label="登出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="loading" id="loading">資料載入中…</div>
+
+    <!-- 登記 -->
+    <section id="v-new" hidden>
+      <div class="view-head"><div><h2>登記請託</h2><p>請託單位打兩個字就會跳出常用單位，選了會自動帶入類別、請託人與電話。</p></div></div>
+      <div class="new-grid">
+        <div class="card" id="newFormHost"></div>
+        <div class="aside">
+          <div class="card card-pad history" id="historyCard" hidden>
+            <h3>這位病患的請託紀錄 <span class="tag" id="historyCount"></span></h3>
+            <p class="sub">依病患姓名或病歷號比對</p>
+            <div class="list-mini" id="historyList"></div>
+          </div>
+          <div class="mini-kpis">
+            <button class="mini-kpi" data-jump="today"><b class="num" id="kToday">0</b><span>今天</span></button>
+            <button class="mini-kpi" data-jump="month"><b class="num" id="kMonth">0</b><span>本月</span></button>
+            <button class="mini-kpi warn" data-jump="pending"><b class="num" id="kPending">0</b><span>未回覆</span></button>
+          </div>
+          <div class="card card-pad">
+            <h3>最近登記</h3>
+            <p class="sub">點一下可以修改</p>
+            <div class="list-mini" id="recentList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 紀錄 -->
+    <section id="v-list" hidden>
+      <div class="view-head">
+        <div><h2>請託紀錄</h2><p>點任一筆可以修改或刪除。</p></div>
+        <div class="stat-controls">
+          <label class="f"><span>年份</span><select id="fy"></select></label>
+          <label class="f"><span>月份</span><select id="fm"></select></label>
+          <button class="btn" id="csvBtn">下載 CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="filters" id="filters">
+          <label class="f f-q"><span>搜尋</span><input type="search" id="fq" placeholder="單位、病患、病歷號、內容…"></label>
+          <label class="f"><span>單位類別</span><select id="ft"></select></label>
+          <label class="f"><span>請託單位</span><select id="fu"></select></label>
+          <label class="f"><span>請託事項</span><select id="fc"></select></label>
+          <label class="f"><span>處理進度</span><select id="fs"></select></label>
+          <label class="f"><span>承辦人</span><select id="fo"></select></label>
+          <button class="btn sm ghost" id="fClear">清除</button>
+        </div>
+        <div class="list-bar"><b id="listCount">共 0 筆</b></div>
+        <div class="tbl-wrap">
+          <table class="rec">
+            <thead><tr><th>日期</th><th>請託單位</th><th>請託人</th><th>病患</th><th>請託事項</th><th>處理進度</th><th>處理結果／備註</th><th>承辦</th></tr></thead>
+            <tbody id="listBody"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </section>
+
+    <!-- 統計 -->
+    <section id="v-stats" hidden>
+      <div class="view-head">
+        <div><h2>統計分析</h2><p id="statsScope"></p></div>
+        <div class="stat-controls">
+          <label class="f"><span>年份</span><select id="sy"></select></label>
+          <label class="f"><span>月份</span><select id="sm"></select></label>
+          <label class="f"><span>單位類別</span><select id="st"></select></label>
+          <label class="f"><span>請託事項</span><select id="sc"></select></label>
+          <button class="btn" id="printBtn">列印</button>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="card kpi"><div class="l">請託件數</div><div class="v num" id="kTotal">0</div><div class="d" id="kTotalD"></div></div>
+        <div class="card kpi"><div class="l">請託單位數</div><div class="v num" id="kUnits">0</div><div class="d" id="kUnitsD"></div></div>
+        <div class="card kpi"><div class="l">平均每月</div><div class="v num" id="kAvg">0</div><div class="d" id="kAvgD"></div></div>
+        <div class="card kpi"><div class="l">尚未回覆</div><div class="v num" id="kPend">0</div><div class="d" id="kPendD"></div></div>
+      </div>
+      <div class="stat-grid">
+        <div class="card card-pad wide"><h3 id="trendTitle">每月請託件數</h3><p class="sub">點直條可以看當月紀錄</p><div id="trend"></div></div>
+        <div class="card card-pad"><h3>請託單位排行</h3><p class="sub">點一下看該單位所有紀錄</p><div id="byUnit"></div></div>
+        <div class="card card-pad"><h3>請託事項</h3><p class="sub">各項目件數與占比</p><div id="byCat"></div></div>
+        <div class="card card-pad"><h3>單位類別</h3><p class="sub">立委、議員、政府機關、媒體</p><div id="byType"></div></div>
+        <div class="card card-pad"><h3>承辦人</h3><p class="sub">各承辦人處理件數</p><div id="byOwner"></div></div>
+        <div class="card card-pad wide"><h3>請託單位 × 請託事項</h3><p class="sub">前 12 名單位各項目的件數，顏色越深件數越多</p><div class="tbl-wrap" id="cross"></div></div>
+        <div class="card card-pad wide" id="yearCard"><div class="card-head"><div><h3>年度比較</h3><p class="sub">各年件數</p></div><div class="seg" role="group" aria-label="比較方式"><button data-ydim="unit" aria-pressed="true">依單位</button><button data-ydim="category" aria-pressed="false">依請託事項</button><button data-ydim="unitType" aria-pressed="false">依單位類別</button></div></div><div class="tbl-wrap" id="yearCmp"></div></div>
+        <div class="card card-pad"><h3>原請託人（轉介）</h3><p class="sub">經國會聯絡組、衛生局轉來時的原請託人</p><div id="byRef"></div></div>
+        <div class="card card-pad"><h3>多次請託的病患</h3><p class="sub">同一位病患被請託 2 次以上</p><div class="tbl-wrap" id="repeat"></div></div>
+      </div>
+    </section>
+
+    <!-- 匯入與整理 -->
+    <section id="v-import" hidden>
+      <div class="view-head"><div><h2>匯入與整理</h2><p>把以前 Excel 的請託紀錄搬進來，並統一單位名稱。</p></div></div>
+      <div class="imp-grid">
+        <div class="card card-pad">
+          <h3>匯入舊資料</h3>
+          <p class="sub">從 Excel 或 Google 試算表直接複製貼上</p>
+          <ol class="steps">
+            <li>打開以前的請託 Excel，選取整張表，包含「2024」這種年份列。</li>
+            <li>複製（Ctrl+C），貼到下面（Ctrl+V）。</li>
+            <li>按「預覽」，確認件數、單位合併、分類都對了，再按「確認匯入」。</li>
+          </ol>
+          <label class="f"><span>貼上資料</span><textarea id="impText" spellcheck="false" placeholder="序號　日期　請託單位　請託人　電話　病患　請託事項　處理情形　負責人　備註"></textarea></label>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+            <span style="font-size:14px;color:var(--ink-2)">沒有年份列時，當作</span><select id="impYear" style="width:auto"></select><span style="font-size:14px;color:var(--ink-2)">年</span>
+            <span style="flex:1"></span>
+            <button class="btn primary" id="impPreviewBtn">預覽</button>
+          </div>
+          <div id="impResult"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div class="card card-pad">
+            <h3>統一單位名稱</h3>
+            <p class="sub">同一個單位常有不同寫法（例如「衛服部國會組」「衛生福利部國會聯絡組」）。系統會自動合併常見寫法，其餘可在試算表「單位清單」補上別名。</p>
+            <ol class="steps">
+              <li>打開試算表的「單位清單」工作表。</li>
+              <li>在 C 欄「別名」加上其他寫法（用「、」分隔）；B 欄可改單位類別。</li>
+              <li>回到這裡按下面的按鈕，所有紀錄會改成 A 欄的名稱。</li>
+            </ol>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="renormBtn">重新統一單位名稱</button><a class="btn ghost" id="sheetLink2" target="_blank" rel="noopener">開啟試算表</a></div>
+          </div>
+          <div class="card card-pad">
+            <h3>修改選項</h3>
+            <p class="sub" style="margin-bottom:6px">請託事項、承辦人名單、單位類別，都在試算表的「選項」工作表，改完回到這裡按左下角「重新載入」。</p>
+            <p class="sub" style="margin:0">網頁通行碼在「設定」工作表 B2。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 修改對話框 -->
+<dialog id="editDlg" aria-labelledby="editTitle">
+  <div class="dlg-head"><h3 id="editTitle">修改請託</h3><button class="icon-btn" id="editClose" aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div id="editHost"></div>
+</dialog>
+
+<!-- 選承辦人 -->
+<dialog id="whoDlg" aria-labelledby="whoTitle" style="width:min(440px, calc(100vw - 24px))">
+  <div class="dlg-head"><h3 id="whoTitle">請選擇你的名字</h3></div>
+  <div class="dlg-body">
+    <p class="sub" style="margin-top:0;color:var(--ink-3);font-size:14px">登記時會預設你是承辦人，修改紀錄也會記下是誰改的。</p>
+    <div class="chips" id="whoChips" style="margin-bottom:16px"></div>
+    <label class="f"><span>名單裡沒有？直接輸入</span><input type="text" id="whoInput" maxlength="20"></label>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn primary" id="whoOk">確定</button></div>
+  </div>
+</dialog>
+
+<div id="tip" hidden></div>
+<div id="toast" aria-live="polite"></div>
+
+<script>window.APP_URL = "https://script.google.com/macros/s/AKfycbwUx_XDkyPR0_ODUCXDIXzkwoOTKtoVX7cqr9EYMggurhQLhD-OqOxqFBj82j0yS7e_VQ/exec";</script>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 狀態與工具 ================= */
+  const REPLIED = '已回覆', OTHER = '其他';
+  const S = {
+    pass: '', user: '', rows: [], units: [], unitMap: {}, aliasMap: {}, options: { categories: [], owners: [], unitTypes: [], typeRules: [] },
+    sheetUrl: '', loadedAt: 0, view: 'new',
+    f: { q: '', y: '', m: '', t: '', u: '', c: '', s: '', o: '' }, page: 1,
+    sf: { y: '', m: '', t: '', c: '' }, ydim: 'unit', unitShowAll: false, ownerShowAll: false
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => Number(n || 0).toLocaleString('zh-TW');
+  const pad2 = n => (n < 10 ? '0' : '') + n;
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+  const ukey = s => String(s || '').replace(/[\s　]+/g, '').replace(/（/g, '(').replace(/）/g, ')');
+  const store = {
+    get(k) { try { return localStorage.getItem('qt.' + k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { v ? localStorage.setItem('qt.' + k, v) : localStorage.removeItem('qt.' + k); } catch (e) { /* 無痕模式 */ } }
+  };
+  const maskNo = s => String(s || '').replace(/\b([A-Za-z][12])(\d{5})(\d{3})\b/g, (m, a, b, c) => a + '*****' + c);
+  const shortDate = d => d ? d.slice(5).replace('-', '/') : '';
+  const stHtml = s => s === REPLIED ? '<span class="st st-ok">已回覆</span>' : '<span class="st st-wait">未回覆</span>';
+  // 請託事項的顏色（莫蘭迪色）依選項順序
+  const catDot = c => { const i = S.options.categories.indexOf(c); return 'var(--c' + (c === OTHER || i < 0 ? 7 : (i % 6) + 1) + ')'; };
+  const catTag = c => `<span class="tag cat" style="--dot:${catDot(c)}">${esc(c)}</span>`;
+  const typeOf = r => r.unitType || (S.unitMap[r.unit] && S.unitMap[r.unit].type) || '其他';
+
+  function toast(msg, isErr) {
+    const t = document.createElement('div');
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.textContent = msg;
+    $('#toast').appendChild(t);
+    setTimeout(() => t.remove(), isErr ? 6000 : 3200);
+  }
+
+  // 兩種連線方式：放在 Apps Script 裡用 google.script.run；放在 GitHub Pages 用 fetch 呼叫 Apps Script 的 JSON API
+  const APP_URL = window.APP_URL || '';
+  const viaFetch = !(window.google && google.script && google.script.run);
+  function api(fn, payload) {
+    if (viaFetch) {
+      const body = JSON.stringify(Object.assign({ action: fn, pass: S.pass, user: S.user }, payload || {}));
+      return fetch(APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body, redirect: 'follow' })
+        .then(res => { if (!res.ok) throw new Error('連線失敗（' + res.status + '），請稍後再試。'); return res.text(); },
+              () => { throw new Error('連不到伺服器，請確認網路後再試。'); })
+        .then(t => {
+          let r;
+          try { r = JSON.parse(t); } catch (e) { throw new Error('伺服器回應不正確，請確認 Apps Script 已部署新版本、存取權為「所有人」。'); }
+          return r;
+        })
+        .then(r => {
+          if (r && r.error) {
+            if (r.code === 'AUTH' && S.loadedAt) logout();
+            throw new Error(r.error);
+          }
+          return r;
+        });
+    }
+    return new Promise((resolve, reject) => {
+      google.script.run
+        .withSuccessHandler(r => {
+          if (r && r.error) {
+            if (r.code === 'AUTH' && S.loadedAt) { logout(); }
+            reject(new Error(r.error));
+          } else resolve(r);
+        })
+        .withFailureHandler(e => reject(new Error((e && e.message) || '連線失敗，請稍後再試。')))
+        [fn](Object.assign({ pass: S.pass, user: S.user }, payload || {}));
+    });
+  }
+
+  /* ================= 登入、載入 ================= */
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('#loginBtn');
+    S.pass = $('#passInput').value.trim();
+    if (!S.pass) return;
+    btn.disabled = true; $('#loginErr').textContent = '';
+    try {
+      await api('apiLogin');
+      store.set('pass', S.pass);
+      enterApp();
+    } catch (err) {
+      $('#loginErr').textContent = err.message;
+    } finally { btn.disabled = false; }
+  });
+
+  function logout() {
+    store.set('pass', '');
+    S.pass = ''; S.loadedAt = 0;
+    $('#app').hidden = true; $('#login').hidden = false;
+    $('#passInput').value = '';
+    $('#passInput').focus();
+  }
+  $('#logoutBtn').addEventListener('click', logout);
+
+  async function enterApp() {
+    $('#login').hidden = true; $('#app').hidden = false;
+    $('#loading').hidden = false;
+    $$('main > section').forEach(s => { s.hidden = true; });
+    await reload(true);
+    $('#loading').hidden = true;
+    S.user = store.get('user');
+    renderUser();
+    if (!S.user) openWho();
+    go(location.hash.replace('#', '') || 'new');
+  }
+
+  async function reload(first, silent) {
+    try {
+      const r = await api('apiBootstrap');
+      ingest(r);
+      if (!first) { if (!silent) toast('已重新載入，共 ' + fmt(S.rows.length) + ' 筆'); renderView(); }
+    } catch (err) {
+      toast(err.message, true);
+      if (first) logout();
+    }
+  }
+  $('#refreshBtn').addEventListener('click', () => reload(false));
+
+  function ingest(r) {
+    S.cols = r.cols;
+    S.rows = r.rows.map(toRec);
+    S.units = r.units;
+    S.options = r.options;
+    S.sheetUrl = r.sheetUrl;
+    S.loadedAt = Date.now();
+    buildUnitIndex();
+    $('#sheetLink').href = S.sheetUrl; $('#sheetLink2').href = S.sheetUrl;
+  }
+  function toRec(arr) { const o = {}; S.cols.forEach((k, i) => { o[k] = arr[i] == null ? '' : arr[i]; }); o.id = Number(o.id); return o; }
+
+  function buildUnitIndex() {
+    S.unitMap = {}; S.aliasMap = {};
+    S.units.forEach(u => { S.unitMap[u.name] = u; S.aliasMap[ukey(u.name)] = u.name; (u.aliases || []).forEach(a => { S.aliasMap[ukey(a)] = u.name; }); });
+    S.unitStats = {};
+    S.rows.forEach(r => {
+      const st = S.unitStats[r.unit] || (S.unitStats[r.unit] = { n: 0, last: null });
+      st.n++;
+      if (!st.last || r.date > st.last.date || (r.date === st.last.date && r.id > st.last.id)) st.last = r;
+    });
+    S.unitNames = Object.keys(S.unitMap).concat(Object.keys(S.unitStats).filter(n => !S.unitMap[n]));
+    S.unitNames.sort((a, b) => ((S.unitStats[b] || {}).n || 0) - ((S.unitStats[a] || {}).n || 0));
+  }
+  function guessType(name) {
+    const s = ukey(name);
+    for (const t of (S.options.typeRules || [])) if ((t.kw || []).some(k => s.indexOf(k) >= 0)) return t.name;
+    return '其他';
+  }
+
+  /* ================= 承辦人 ================= */
+  function ownerList() {
+    const set = new Set(S.options.owners);
+    S.rows.forEach(r => { if (r.owner) set.add(r.owner); });
+    return Array.from(set);
+  }
+  function renderUser() {
+    $('#userName').textContent = S.user || '未選擇';
+    $('#userAv').textContent = (S.user || '?').slice(-1);
+  }
+  function openWho() {
+    const list = S.options.owners.length ? S.options.owners : ownerList().slice(0, 20);
+    $('#whoChips').innerHTML = list.map(n => `<label class="chip"><input type="radio" name="who" value="${esc(n)}" ${n === S.user ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('');
+    $('#whoInput').value = list.indexOf(S.user) < 0 ? S.user : '';
+    $('#whoDlg').showModal();
+  }
+  $('#userChip').addEventListener('click', openWho);
+  $('#whoInput').addEventListener('input', () => { $$('#whoChips input').forEach(i => { i.checked = false; }); });
+  $('#whoOk').addEventListener('click', () => {
+    const typed = $('#whoInput').value.trim();
+    const picked = ($('#whoChips input:checked') || {}).value;
+    const name = typed || picked;
+    if (!name) { toast('請選擇或輸入名字', true); return; }
+    S.user = name; store.set('user', name); renderUser();
+    $('#whoDlg').close();
+    if (S.view === 'new') resetNewForm();
+  });
+  $('#whoDlg').addEventListener('cancel', e => { if (!S.user) e.preventDefault(); });
+
+  /* ================= 頁面切換 ================= */
+  $$('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+  function go(view) {
+    if (!['new', 'list', 'stats', 'import'].includes(view)) view = 'new';
+    S.view = view;
+    $$('nav.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'));
+    $$('main > section').forEach(s => { s.hidden = s.id !== 'v-' + view; });
+    try { history.replaceState(null, '', '#' + view); } catch (e) { /* 預覽環境 */ }
+    renderView();
+    if (Date.now() - S.loadedAt > 3 * 60 * 1000) reload(false, true);
+    window.scrollTo(0, 0);
+  }
+  function renderView() {
+    if (S.view === 'new') renderNew();
+    else if (S.view === 'list') renderList();
+    else if (S.view === 'stats') renderStats();
+    else if (S.view === 'import') renderImport();
+  }
+
+  /* ================= 表單（登記與修改共用） ================= */
+  let formSeq = 0;
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  function makeForm(host, rec, mode) {
+    const p = 'f' + (++formSeq);
+    rec = rec || {};
+    const owners = S.options.owners.length ? S.options.owners.slice() : ownerList();
+    const ownerVal = rec.owner || (mode === 'new' ? S.user : '');
+    if (ownerVal && owners.indexOf(ownerVal) < 0) owners.unshift(ownerVal);
+    const types = S.options.unitTypes.slice();
+    const typeVal = rec.unitType || (rec.unit && S.unitMap[rec.unit] && S.unitMap[rec.unit].type) || '';
+    if (typeVal && types.indexOf(typeVal) < 0) types.push(typeVal);
+    const cats = S.options.categories.slice();
+    if (rec.category && cats.indexOf(rec.category) < 0) cats.push(rec.category);
+    const isOther = rec.category === OTHER;
+    host.innerHTML = `
+      <form class="rec-form" novalidate>
+        <div class="fsec">
+          <div class="fsec-head"><i>1</i><b>請託來源</b></div>
+          <div class="fgrid">
+            <label class="f c2 wide-m"><span class="req">請託日期</span><input type="date" name="date" value="${esc(rec.date || today())}" required></label>
+            <div class="f c4"><label for="${p}-unit" class="f-label req">請託單位</label>
+              <div class="combo"><input type="text" id="${p}-unit" name="unit" value="${esc(rec.unit || '')}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="${p}-list" aria-autocomplete="list" placeholder="例如：蘇巧慧、廖宜琨、衛福部…">
+              <div class="combo-list" id="${p}-list" role="listbox" hidden></div></div>
+              <div class="unit-hint" data-hint></div></div>
+            <div class="f c2"><label class="f-label" for="${p}-type">類別</label><select id="${p}-type" name="unitType"><option value="">（自動判斷）</option>${types.map(t => `<option ${t === typeVal ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+              <input type="text" name="unitTypeNote" value="${esc(rec.unitTypeNote || '')}" maxlength="40" placeholder="請說明，例如醫院" aria-label="其他類別說明" data-typenote ${typeVal === '其他' ? '' : 'hidden'}>
+              <span class="type-hint" data-typehint ${typeVal === '其他' ? 'hidden' : ''}>依請託單位自動判斷，錯了可以改</span></div>
+            <label class="f c2"><span>請託人</span><input type="text" name="contact" value="${esc(rec.contact || '')}" placeholder="例如：林小姐"></label>
+            <label class="f c2 wide-m"><span>聯絡電話</span><input type="text" name="phone" value="${esc(rec.phone || '')}" inputmode="tel" placeholder="電話或 LINE"></label>
+          </div>
+        </div>
+        <div class="fsec">
+          <div class="fsec-head"><i>2</i><b>病患與請託事項</b></div>
+          <div class="frow">
+            <label class="f"><span>病患姓名</span><input type="text" name="patient" value="${esc(rec.patient || '')}"></label>
+            <label class="f"><span>病歷號／證號</span><input type="text" name="patientNo" value="${esc(rec.patientNo || '')}"></label>
+            <label class="f"><span class="req">請託事項</span><select name="category"><option value="">請選擇</option>${cats.map(c => `<option ${c === rec.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
+            <label class="f f-other" data-other ${isOther ? '' : 'hidden'}><span class="req">其他：請說明</span><input type="text" name="other" value="${esc(isOther ? rec.content : '')}" placeholder="例如：想轉院、希望延後出院…"></label>
+          </div>
+        </div>
+        <div class="fsec">
+          <div class="fsec-head"><i>3</i><b>處理進度</b></div>
+          <div class="fgrid">
+            <div class="f c2"><span class="f-label">回覆狀態</span>
+              <label class="check"><input type="checkbox" name="replied" ${rec.status === REPLIED ? 'checked' : ''}><span class="box">${CHECK_SVG}</span><span class="lbl">已回覆</span></label></div>
+            <label class="f c2"><span>承辦人</span><select name="owner"><option value="">（未填）</option>${owners.map(o => `<option ${o === ownerVal ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
+            <label class="f c6"><span>處理結果／備註</span><textarea name="result" rows="2" placeholder="例如：候床序位 11、1/2 已入住 14G、已請鮑主任關照">${esc(rec.result || '')}</textarea></label>
+          </div>
+        </div>
+        <div class="form-actions">
+          ${mode === 'new'
+            ? `<button class="btn primary" type="submit" data-act="save">儲存</button>
+               <span class="grow"></span><span class="kbd-hint">Ctrl + Enter 儲存</span>`
+            : `<button class="btn primary" type="submit" data-act="save">儲存修改</button>
+               <span class="grow"></span>
+               <button class="btn danger" type="button" data-act="delete">刪除這筆</button>`}
+        </div>
+        ${mode === 'edit' ? `<div class="meta">編號 ${esc(rec.id)}　登記 ${esc(rec.createdAt)}　最後更新 ${esc(rec.updatedAt)}${rec.updatedBy ? '（' + esc(rec.updatedBy) + '）' : ''}　來源：${esc(rec.source)}${rec.referrer ? '　轉介：' + esc(rec.referrer) : ''}${rec.content && !isOther ? '　原始請託事項：' + esc(rec.content) : ''}${rec.rawUnit && rec.rawUnit !== rec.unit ? '　原始單位寫法：' + esc(rec.rawUnit) : ''}</div>` : ''}
+      </form>`;
+    const form = $('form', host);
+    const F = name => form.elements[name];
+    const autoFilled = { contact: '', phone: '' };
+    let typeTouched = !!rec.id && !!rec.unitType; // 修改舊紀錄時先保留原本的類別，不自動覆蓋
+    let typeManual = false;            // 使用者自己改過類別（存檔時一併更新單位清單）
+
+    // ---- 單位自動完成 ----
+    const input = F('unit'), list = $('#' + p + '-list'), hint = $('[data-hint]', form);
+    let opts = [], active = -1;
+    function search(q) {
+      q = ukey(q);
+      if (!q) return S.unitNames.slice(0, 8).map(n => ({ n }));
+      const out = [];
+      for (const n of S.unitNames) {
+        const u = S.unitMap[n];
+        const hitName = ukey(n).indexOf(q) >= 0;
+        const alias = !hitName && u && (u.aliases || []).find(a => ukey(a).indexOf(q) >= 0);
+        if (hitName || alias) out.push({ n, alias });
+        if (out.length >= 10) break;
+      }
+      return out;
+    }
+    function openList() {
+      opts = search(input.value); active = -1;
+      if (!opts.length) { closeList(); return; }
+      list.innerHTML = opts.map((o, i) => {
+        const u = S.unitMap[o.n], st = S.unitStats[o.n];
+        return `<div class="combo-opt" role="option" id="${p}-o${i}" data-i="${i}" aria-selected="false"><span class="nm">${esc(o.n)}${o.alias ? ' <span class="al">（' + esc(o.alias) + '）</span>' : ''}</span><span class="tag">${esc((u && u.type) || guessType(o.n))}</span><span class="al num">${st ? st.n + ' 筆' : ''}</span></div>`;
+      }).join('');
+      list.hidden = false; input.setAttribute('aria-expanded', 'true');
+    }
+    function closeList() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+    function setActive(i) {
+      $$('.combo-opt', list).forEach((el, j) => el.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+      active = i;
+      const el = $('#' + p + '-o' + i);
+      if (el) { el.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', el.id); }
+    }
+    function pick(name) {
+      input.value = name; closeList(); applyUnit(true);
+      (F('contact').value ? F('patient') : F('contact')).focus();
+    }
+    function applyUnit(fill) {
+      const v = input.value.trim();
+      const canonical = S.aliasMap[ukey(v)] || '';
+      const known = canonical && (S.unitMap[canonical] || S.unitStats[canonical]);
+      if (!v) { hint.innerHTML = ''; return; }
+      const autoType = known ? ((S.unitMap[canonical] && S.unitMap[canonical].type) || guessType(canonical)) : guessType(v);
+      if (!typeTouched) { F('unitType').value = S.options.unitTypes.indexOf(autoType) >= 0 ? autoType : ''; syncTypeNote(); }
+      if (known) {
+        hint.innerHTML = (canonical !== v ? `<span>會存成「${esc(canonical)}」</span>` : '') + (S.unitStats[canonical] ? `<span>過去 ${S.unitStats[canonical].n} 筆</span>` : '');
+        if (fill) {
+          const last = S.unitStats[canonical] && S.unitStats[canonical].last;
+          if (last) ['contact', 'phone', 'unitTypeNote'].forEach(k => {
+            if (!F(k).value || F(k).value === autoFilled[k]) { F(k).value = last[k] || ''; autoFilled[k] = F(k).value; }
+          });
+        }
+      } else {
+        hint.innerHTML = '<span>新單位，存檔後會加入單位清單；「○○○委員」這類常見寫法會自動統一成「○○○立委服務處」</span>';
+      }
+    }
+    input.addEventListener('input', () => {
+      openList();
+      if (opts.length && !S.aliasMap[ukey(input.value)]) hint.innerHTML = ''; else applyUnit(false);
+      if (!typeTouched) { F('unitType').value = input.value.trim() ? guessType(S.aliasMap[ukey(input.value)] || input.value) : ''; syncTypeNote(); }
+    });
+    input.addEventListener('focus', openList);
+    input.addEventListener('blur', () => setTimeout(() => { closeList(); applyUnit(true); }, 150));
+    input.addEventListener('keydown', e => {
+      if (list.hidden && e.key === 'ArrowDown') { openList(); e.preventDefault(); return; }
+      if (list.hidden) return;
+      if (e.key === 'ArrowDown') { setActive(Math.min(active + 1, opts.length - 1)); e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { setActive(Math.max(active - 1, 0)); e.preventDefault(); }
+      else if (e.key === 'Enter' && active >= 0) { pick(opts[active].n); e.preventDefault(); }
+      else if (e.key === 'Escape') { closeList(); }
+    });
+    list.addEventListener('mousedown', e => { const el = e.target.closest('.combo-opt'); if (el) { e.preventDefault(); pick(opts[+el.dataset.i].n); } });
+    // 類別選「其他」：多一格說明
+    function syncTypeNote(focus) {
+      const isOtherType = F('unitType').value === '其他';
+      F('unitTypeNote').hidden = !isOtherType;
+      $('[data-typehint]', form).hidden = isOtherType;
+      if (isOtherType && focus) F('unitTypeNote').focus();
+    }
+    F('unitType').addEventListener('change', () => {
+      typeTouched = typeManual = !!F('unitType').value;
+      $('[data-typehint]', form).textContent = typeTouched ? '已手動選擇' : '依請託單位自動判斷，錯了可以改';
+      syncTypeNote(true);
+    });
+    if (rec.unit) applyUnit(false);
+
+    // ---- 其他：多一格說明 ----
+    const otherBox = $('[data-other]', form);
+    const syncOther = () => {
+      const o = F('category').value === OTHER;
+      if (otherBox.hidden === !o) return;
+      otherBox.hidden = !o;
+      if (o) F('other').focus();
+    };
+    F('category').addEventListener('change', syncOther);
+    F('category').addEventListener('input', syncOther);
+
+    // ---- 病患歷史 ----
+    if (mode === 'new') {
+      let tm;
+      const upd = () => { clearTimeout(tm); tm = setTimeout(() => showHistory(F('patient').value, F('patientNo').value, rec.id), 200); };
+      F('patient').addEventListener('input', upd); F('patientNo').addEventListener('input', upd);
+    }
+
+    // ---- 儲存 ----
+    async function save() {
+      const category = F('category').value;
+      const v = {
+        id: rec.id || '', date: F('date').value, unit: input.value.trim(), unitType: F('unitType').value,
+        unitTypeNote: F('unitType').value === '其他' ? F('unitTypeNote').value.trim() : '',
+        referrer: rec.referrer || '', contact: F('contact').value, phone: F('phone').value,
+        patient: F('patient').value, patientNo: F('patientNo').value, category,
+        // 選「其他」存說明；其他項目保留匯入時的原始文字（例如「急診待床」）
+        content: category === OTHER ? F('other').value.trim() : (rec.category && rec.category !== OTHER ? rec.content || '' : ''),
+        status: F('replied').checked ? REPLIED : '',
+        result: F('result').value, owner: F('owner').value
+      };
+      if (!v.date) { toast('請填寫請託日期', true); F('date').focus(); return; }
+      if (!v.unit) { toast('請填寫請託單位', true); input.focus(); return; }
+      if (!v.category) { toast('請選擇請託事項', true); F('category').focus(); return; }
+      if (v.category === OTHER && !v.content) { toast('選「其他」時，請填寫說明', true); F('other').focus(); return; }
+      const btns = $$('.form-actions .btn', form); btns.forEach(b => { b.disabled = true; });
+      try {
+        const r = await api('apiSave', { rec: v, typeManual: typeManual });
+        const saved = toRec(r.rec);
+        const i = S.rows.findIndex(x => x.id === saved.id);
+        if (i >= 0) S.rows[i] = saved; else S.rows.push(saved);
+        if (r.newUnit) S.units.push(r.newUnit);
+        if (r.unitTypeChanged) { const u = S.units.find(x => x.name === r.unitTypeChanged.name); if (u) u.type = r.unitTypeChanged.type; }
+        buildUnitIndex();
+        toast((r.isNew ? '已登記' : '已更新') + '（編號 ' + saved.id + '）' + (saved.unit !== v.unit ? '，單位統一為「' + saved.unit + '」' : ''));
+        if (mode === 'new') {
+          resetNewForm(); window.scrollTo({ top: 0, behavior: 'smooth' }); $('input[name=unit]', host).focus({ preventScroll: true });
+          $('#historyCard').hidden = true;
+          renderNewSide();
+        } else {
+          $('#editDlg').close();
+          renderView();
+        }
+      } catch (err) {
+        toast(err.message, true);
+      } finally { btns.forEach(b => { b.disabled = false; }); }
+    }
+    form.addEventListener('submit', e => { e.preventDefault(); save(); });
+    form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); }
+      else if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault();
+    });
+    const delBtn = $('[data-act=delete]', form);
+    if (delBtn) delBtn.addEventListener('click', async () => {
+      if (!confirm('確定要刪除這筆請託紀錄？\n' + rec.date + '　' + rec.unit + '　' + (rec.patient || '') + '\n\n刪除後無法從網頁復原（操作紀錄會保留摘要）。')) return;
+      delBtn.disabled = true;
+      try {
+        await api('apiDelete', { id: rec.id });
+        S.rows = S.rows.filter(x => x.id !== rec.id);
+        buildUnitIndex();
+        toast('已刪除編號 ' + rec.id);
+        $('#editDlg').close();
+        renderView();
+      } catch (err) { toast(err.message, true); delBtn.disabled = false; }
+    });
+    return form;
+  }
+
+  function openEdit(id) {
+    const rec = S.rows.find(r => r.id === id);
+    if (!rec) return;
+    $('#editTitle').textContent = '修改請託　' + rec.date + '　' + rec.unit;
+    makeForm($('#editHost'), rec, 'edit');
+    $('#editDlg').showModal();
+  }
+  $('#editClose').addEventListener('click', () => $('#editDlg').close());
+
+  /* ================= 登記頁 ================= */
+  function resetNewForm() { makeForm($('#newFormHost'), {}, 'new'); }
+  function renderNew() {
+    if (!$('#newFormHost form')) resetNewForm();
+    renderNewSide();
+  }
+  function renderNewSide() {
+    const t = today(), m = t.slice(0, 7);
+    $('#kToday').textContent = fmt(S.rows.filter(r => r.date === t).length);
+    $('#kMonth').textContent = fmt(S.rows.filter(r => r.date.slice(0, 7) === m).length);
+    $('#kPending').textContent = fmt(S.rows.filter(r => r.status !== REPLIED).length);
+    const recent = S.rows.slice().sort((a, b) => (b.createdAt > a.createdAt ? 1 : b.createdAt < a.createdAt ? -1 : b.id - a.id)).slice(0, 8);
+    $('#recentList').innerHTML = recent.length ? recent.map(r => miniRow(r)).join('') : '<div class="empty">還沒有資料</div>';
+  }
+  function miniRow(r, withDate) {
+    return `<button data-id="${r.id}"><span class="t1">${withDate ? esc(r.date) + '　' : ''}${esc(r.unit)}</span>${stHtml(r.status)}<span class="t2">${esc(shortDate(r.date))}　${esc(r.patient || '—')}　${esc(r.category)}${r.result ? '　' + esc(r.result) : ''}</span></button>`;
+  }
+  $('#recentList').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openEdit(+b.dataset.id); });
+  $('#historyList').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openEdit(+b.dataset.id); });
+  function showHistory(name, no, selfId) {
+    name = String(name || '').trim(); no = String(no || '').trim().toUpperCase();
+    if (name.length < 2 && no.length < 4) { $('#historyCard').hidden = true; return; }
+    const hits = S.rows.filter(r => r.id !== selfId && ((name.length >= 2 && r.patient && r.patient.indexOf(name) >= 0) || (no.length >= 4 && r.patientNo && r.patientNo.toUpperCase().indexOf(no) >= 0)))
+      .sort((a, b) => (b.date > a.date ? 1 : -1));
+    if (!hits.length) { $('#historyCard').hidden = true; return; }
+    $('#historyCount').textContent = hits.length + ' 筆';
+    $('#historyList').innerHTML = hits.slice(0, 8).map(r => miniRow(r, true)).join('') + (hits.length > 8 ? `<div class="empty">還有 ${hits.length - 8} 筆，可到「請託紀錄」搜尋</div>` : '');
+    $('#historyCard').hidden = false;
+  }
+  $$('.mini-kpi').forEach(b => b.addEventListener('click', () => {
+    const t = today();
+    S.f = { q: '', y: '', m: '', t: '', u: '', c: '', s: '', o: '' };
+    if (b.dataset.jump === 'today') { S.f.y = t.slice(0, 4); S.f.m = String(+t.slice(5, 7)); S.f.day = t; }
+    if (b.dataset.jump === 'month') { S.f.y = t.slice(0, 4); S.f.m = String(+t.slice(5, 7)); }
+    if (b.dataset.jump === 'pending') { S.f.s = 'wait'; }
+    S.page = 1; go('list');
+  }));
+
+  /* ================= 紀錄頁 ================= */
+  const PAGE = 50;
+  function years() { return Array.from(new Set(S.rows.map(r => r.date.slice(0, 4)).filter(Boolean))).sort().reverse(); }
+  function countBy(rows, fn) {
+    const m = new Map();
+    rows.forEach(r => { const k = fn(r); if (k === '' || k == null) return; m.set(k, (m.get(k) || 0) + 1); });
+    return Array.from(m.entries()).sort((a, b) => b[1] - a[1]);
+  }
+  function fillSelect(sel, items, val, allLabel) {
+    sel.innerHTML = `<option value="">${allLabel}</option>` + items.map(it => {
+      const v = Array.isArray(it) ? it[0] : it, l = Array.isArray(it) ? it[1] : it;
+      return `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(l)}</option>`;
+    }).join('');
+  }
+  function applyFilters(rows, f) {
+    const q = (f.q || '').trim().toUpperCase();
+    return rows.filter(r => {
+      if (f.day && r.date !== f.day) return false;
+      if (f.y && r.date.slice(0, 4) !== f.y) return false;
+      if (f.m && +r.date.slice(5, 7) !== +f.m) return false;
+      if (f.t && typeOf(r) !== f.t) return false;
+      if (f.u && r.unit !== f.u) return false;
+      if (f.c && r.category !== f.c) return false;
+      if (f.s === 'ok' && r.status !== REPLIED) return false;
+      if (f.s === 'wait' && r.status === REPLIED) return false;
+      if (f.o && r.owner !== f.o) return false;
+      if (q) {
+        const hay = [r.unit, r.rawUnit, r.unitTypeNote, r.referrer, r.contact, r.phone, r.patient, r.patientNo, r.category, r.content, r.result, r.owner].join(' ').toUpperCase();
+        if (q.split(/\s+/).some(w => hay.indexOf(w) < 0)) return false;
+      }
+      return true;
+    });
+  }
+  function renderList() {
+    const f = S.f;
+    fillSelect($('#fy'), years(), f.y, '全部');
+    fillSelect($('#fm'), Array.from({ length: 12 }, (_, i) => [String(i + 1), (i + 1) + ' 月']), f.m, '全部');
+    fillSelect($('#ft'), S.options.unitTypes, f.t, '全部');
+    const scope = applyFilters(S.rows, Object.assign({}, f, { u: '' }));
+    const unitOpts = countBy(scope, r => r.unit).map(([u, n]) => [u, u + '（' + n + '）']);
+    if (f.u && !unitOpts.some(o => o[0] === f.u)) unitOpts.unshift([f.u, f.u + '（0）']);
+    fillSelect($('#fu'), unitOpts, f.u, '全部');
+    fillSelect($('#fc'), S.options.categories, f.c, '全部');
+    fillSelect($('#fs'), [['ok', '已回覆'], ['wait', '未回覆']], f.s, '全部');
+    fillSelect($('#fo'), ownerList(), f.o, '全部');
+    $('#fq').value = f.q;
+    const rows = applyFilters(S.rows, f).sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : b.id - a.id));
+    S.listRows = rows;
+    const pages = Math.max(1, Math.ceil(rows.length / PAGE));
+    S.page = Math.min(S.page, pages);
+    $('#listCount').textContent = '共 ' + fmt(rows.length) + ' 筆' + (f.day ? '（' + f.day + '）' : '');
+    const slice = rows.slice((S.page - 1) * PAGE, S.page * PAGE);
+    $('#listBody').innerHTML = slice.length ? slice.map(r => `
+      <tr data-id="${r.id}">
+        <td data-k="date" class="num" style="white-space:nowrap">${esc(r.date)}</td>
+        <td data-k="unit">${esc(r.unit)}<div class="muted">${esc(typeOf(r))}${r.unitTypeNote ? "（" + esc(r.unitTypeNote) + "）" : ""}${r.referrer ? '・轉介：' + esc(r.referrer) : ''}</div></td>
+        <td data-k="contact">${esc(r.contact)}<div class="muted num">${esc(r.phone)}</div></td>
+        <td data-k="patient">${esc(r.patient || '—')}${r.patientNo ? ` <span class="muted num">${esc(maskNo(r.patientNo))}</span>` : ''}</td>
+        <td data-k="category">${catTag(r.category)}${r.content && r.content !== r.category ? `<div class="muted clip">${esc(r.content)}</div>` : ''}</td>
+        <td data-k="status">${stHtml(r.status)}</td>
+        <td data-k="result"><div class="clip">${esc(r.result)}</div></td>
+        <td data-k="owner" style="white-space:nowrap">${esc(r.owner)}</td>
+      </tr>`).join('') : '<tr><td colspan="8" class="empty" style="text-align:center;padding:36px">沒有符合條件的紀錄</td></tr>';
+    $('#pager').innerHTML = pages > 1 ? `<button class="btn sm" data-pg="${S.page - 1}" ${S.page <= 1 ? 'disabled' : ''}>上一頁</button><span class="num">第 ${S.page} / ${pages} 頁</span><button class="btn sm" data-pg="${S.page + 1}" ${S.page >= pages ? 'disabled' : ''}>下一頁</button>` : '';
+  }
+  $('#listBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) openEdit(+tr.dataset.id); });
+  $('#pager').addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled) { S.page = +b.dataset.pg; renderList(); $('#v-list').scrollIntoView(); } });
+  const fmap = { fy: 'y', fm: 'm', ft: 't', fu: 'u', fc: 'c', fs: 's', fo: 'o' };
+  Object.keys(fmap).forEach(id => $('#' + id).addEventListener('change', e => { S.f[fmap[id]] = e.target.value; S.f.day = ''; S.page = 1; renderList(); }));
+  let qTimer;
+  $('#fq').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.f.q = e.target.value; S.page = 1; renderList(); }, 200); });
+  $('#fClear').addEventListener('click', () => { S.f = { q: '', y: '', m: '', t: '', u: '', c: '', s: '', o: '' }; S.page = 1; renderList(); });
+
+  $('#csvBtn').addEventListener('click', () => {
+    const head = ['編號', '請託日期', '請託單位', '單位類別', '類別說明', '原請託人／轉介', '請託人', '聯絡電話', '病患姓名', '病歷號／證號', '請託事項', '其他說明／原始內容', '處理進度', '處理結果／備註', '承辦人', '登記時間', '最後更新', '更新者', '來源'];
+    const keys = ['id', 'date', 'unit', 'unitType', 'unitTypeNote', 'referrer', 'contact', 'phone', 'patient', 'patientNo', 'category', 'content', 'status', 'result', 'owner', 'createdAt', 'updatedAt', 'updatedBy', 'source'];
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = [head.map(q).join(',')].concat((S.listRows || []).map(r => keys.map(k => q(k === 'unitType' ? typeOf(r) : k === 'status' ? (r.status || '未回覆') : r[k])).join(',')));
+    const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '請託紀錄_' + today() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  /* ================= 統計頁 ================= */
+  const tip = $('#tip');
+  function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const r = e.currentTarget.getBoundingClientRect(); tip.style.left = (r.left + r.width / 2) + 'px'; tip.style.top = r.top + 'px'; }
+  function hideTip() { tip.hidden = true; }
+
+  function statsRows() {
+    const f = S.sf;
+    return S.rows.filter(r => (!f.y || r.date.slice(0, 4) === f.y) && (!f.m || +r.date.slice(5, 7) === +f.m) && (!f.t || typeOf(r) === f.t) && (!f.c || r.category === f.c));
+  }
+  function monthsSpan(rows) {
+    const f = S.sf;
+    if (f.m) return 1;
+    if (f.y) { const t = today(); return f.y === t.slice(0, 4) ? +t.slice(5, 7) : 12; }
+    const ms = Array.from(new Set(rows.map(r => r.date.slice(0, 7)))).sort();
+    if (!ms.length) return 1;
+    const [y1, m1] = ms[0].split('-').map(Number), [y2, m2] = ms[ms.length - 1].split('-').map(Number);
+    return (y2 - y1) * 12 + (m2 - m1) + 1;
+  }
+  function barList(host, data, total, opts) {
+    opts = opts || {};
+    const max = data.length ? data[0][1] : 0;
+    const lim = opts.limit && !opts.all ? data.slice(0, opts.limit) : data;
+    host.innerHTML = data.length ? `<div class="bars">${lim.map(([k, n]) => `
+      <button class="bar-row" data-k="${esc(k)}" title="${esc(k)}：${fmt(n)} 件（${total ? (n / total * 100).toFixed(1) : 0}%）">
+        <span class="lb">${esc(k)}${opts.sub ? `<small>${esc(opts.sub(k) || '')}</small>` : ''}</span>
+        <span class="tr"><span class="fill" style="width:${max ? (n / max * 100).toFixed(2) : 0}%"></span></span>
+        <span class="v num">${fmt(n)}</span><span class="p num">${total ? (n / total * 100).toFixed(1) : 0}%</span>
+      </button>`).join('')}</div>` + (opts.limit && data.length > opts.limit ? `<button class="btn sm ghost more-btn" data-more>${opts.all ? '只看前 ' + opts.limit + ' 名' : '顯示全部 ' + data.length + ' 個'}</button>` : '')
+      : '<div class="empty">這段期間沒有資料</div>';
+    $$('.bar-row', host).forEach(b => b.addEventListener('click', () => opts.onPick && opts.onPick(b.dataset.k)));
+    const more = $('[data-more]', host);
+    if (more) more.addEventListener('click', () => opts.onMore && opts.onMore());
+  }
+  function jumpList(extra) {
+    S.f = Object.assign({ q: '', y: S.sf.y, m: S.sf.m, t: S.sf.t, u: '', c: S.sf.c, s: '', o: '' }, extra);
+    S.page = 1; go('list');
+  }
+  function renderStats() {
+    const f = S.sf;
+    const ys = years();
+    fillSelect($('#sy'), ys, f.y, '全部年份');
+    fillSelect($('#sm'), Array.from({ length: 12 }, (_, i) => [String(i + 1), (i + 1) + ' 月']), f.m, '全年');
+    fillSelect($('#st'), S.options.unitTypes, f.t, '全部');
+    fillSelect($('#sc'), S.options.categories, f.c, '全部');
+    const rows = statsRows();
+    const total = rows.length;
+    const scopeTxt = (f.y ? f.y + ' 年' : (ys.length ? ys[ys.length - 1] + '–' + ys[0] + ' 年' : '')) + (f.m ? ' ' + f.m + ' 月' : '') + (f.t ? '・' + f.t : '') + (f.c ? '・' + f.c : '');
+    $('#statsScope').textContent = '統計範圍：' + (scopeTxt || '全部') + '，共 ' + fmt(total) + ' 筆';
+
+    $('#kTotal').textContent = fmt(total);
+    let d = '';
+    if (f.y) {
+      const py = String(+f.y - 1), t = today();
+      const sameYear = f.y === t.slice(0, 4);
+      const prev = S.rows.filter(r => r.date.slice(0, 4) === py && (!f.m || +r.date.slice(5, 7) === +f.m) && (!f.t || typeOf(r) === f.t) && (!f.c || r.category === f.c) && (!sameYear || f.m || r.date.slice(5) <= t.slice(5)));
+      if (prev.length) {
+        const diff = total - prev.length;
+        d = (sameYear && !f.m ? '去年同期 ' : '前一年 ') + fmt(prev.length) + ' 件，' + (diff >= 0 ? '增加 ' : '減少 ') + fmt(Math.abs(diff)) + ' 件（' + (diff >= 0 ? '+' : '−') + Math.abs(diff / prev.length * 100).toFixed(0) + '%）';
+      }
+    }
+    $('#kTotalD').textContent = d;
+    const units = countBy(rows, r => r.unit);
+    $('#kUnits').textContent = fmt(units.length);
+    $('#kUnitsD').textContent = units.length ? '最多：' + units[0][0] + '（' + fmt(units[0][1]) + ' 件）' : '';
+    const span = monthsSpan(rows);
+    $('#kAvg').textContent = fmt(Math.round(total / span));
+    $('#kAvgD').textContent = '以 ' + span + ' 個月計算';
+    const replied = rows.filter(r => r.status === REPLIED).length;
+    $('#kPend').textContent = fmt(total - replied);
+    $('#kPendD').textContent = '已回覆 ' + fmt(replied) + ' 件' + (total ? '（' + (replied / total * 100).toFixed(0) + '%）' : '');
+
+    renderTrend(rows);
+    barList($('#byUnit'), units, total, {
+      limit: 15, all: S.unitShowAll, sub: k => (S.unitMap[k] && S.unitMap[k].type) || '',
+      onPick: k => jumpList({ u: k }), onMore: () => { S.unitShowAll = !S.unitShowAll; renderStats(); }
+    });
+    barList($('#byCat'), countBy(rows, r => r.category), total, { onPick: k => jumpList({ c: k }) });
+    barList($('#byType'), countBy(rows, typeOf), total, { onPick: k => jumpList({ t: k }) });
+    barList($('#byOwner'), countBy(rows, r => r.owner || '（未填）'), total, {
+      limit: 12, all: S.ownerShowAll, onPick: k => jumpList({ o: k === '（未填）' ? '' : k }),
+      onMore: () => { S.ownerShowAll = !S.ownerShowAll; renderStats(); }
+    });
+    barList($('#byRef'), countBy(rows, r => r.referrer), rows.filter(r => r.referrer).length, { limit: 12, onPick: k => jumpList({ q: k }) });
+    renderCross(rows, units);
+    renderYearCmp();
+    renderRepeat(rows);
+  }
+  ['sy', 'sm', 'st', 'sc'].forEach(id => $('#' + id).addEventListener('change', e => { S.sf[{ sy: 'y', sm: 'm', st: 't', sc: 'c' }[id]] = e.target.value; renderStats(); }));
+  $('#printBtn').addEventListener('click', () => window.print());
+
+  function renderTrend(rows) {
+    const f = S.sf, host = $('#trend');
+    let keys, labels, title;
+    if (f.y && f.m) {
+      const days = new Date(+f.y, +f.m, 0).getDate();
+      keys = Array.from({ length: days }, (_, i) => f.y + '-' + pad2(+f.m) + '-' + pad2(i + 1));
+      labels = keys.map((k, i) => (i === 0 || (i + 1) % 5 === 0) ? String(i + 1) : '');
+      title = f.y + ' 年 ' + f.m + ' 月每日請託件數';
+    } else if (f.y) {
+      keys = Array.from({ length: 12 }, (_, i) => f.y + '-' + pad2(i + 1));
+      labels = keys.map((k, i) => (i + 1) + '月');
+      title = f.y + ' 年每月請託件數';
+    } else {
+      const ms = Array.from(new Set(rows.map(r => r.date.slice(0, 7)))).sort();
+      keys = [];
+      if (ms.length) {
+        let [y, m] = ms[0].split('-').map(Number);
+        const [y2, m2] = ms[ms.length - 1].split('-').map(Number);
+        while (y < y2 || (y === y2 && m <= m2)) { keys.push(y + '-' + pad2(m)); m++; if (m > 12) { m = 1; y++; } }
+      }
+      labels = keys.map(k => k.slice(5) === '01' ? k.slice(0, 4) : '');
+      title = '每月請託件數（全部年份）';
+    }
+    $('#trendTitle').textContent = title;
+    const len = keys[0] ? keys[0].length : 7;
+    const m = new Map(); rows.forEach(r => { const k = r.date.slice(0, len); m.set(k, (m.get(k) || 0) + 1); });
+    const vals = keys.map(k => m.get(k) || 0);
+    const max = Math.max(1, ...vals);
+    const step = niceStep(max);
+    const top = Math.ceil(max / step) * step;
+    let grid = '';
+    for (let v = 0; v <= top; v += step) grid += `<div class="grid${v === 0 ? ' base' : ''}" style="bottom:${(v / top * 100).toFixed(2)}%"><span class="num">${v}</span></div>`;
+    host.innerHTML = keys.length ? `<div class="cols">${grid}<div class="cols-in">${keys.map((k, i) => `<div class="col" data-k="${k}" data-v="${vals[i]}"><div class="b" style="height:${(vals[i] / top * 100).toFixed(2)}%"></div></div>`).join('')}</div></div><div class="col-labels">${labels.map(l => `<span>${esc(l)}</span>`).join('')}</div>` : '<div class="empty">這段期間沒有資料</div>';
+    $$('.col', host).forEach(c => {
+      const k = c.dataset.k, label = k.length === 10 ? k.replace(/-/g, '/') : k.slice(0, 4) + ' 年 ' + (+k.slice(5)) + ' 月';
+      c.addEventListener('mouseenter', e => showTip(e, `<b>${esc(label)}</b>　${fmt(c.dataset.v)} 件`));
+      c.addEventListener('mouseleave', hideTip);
+      c.addEventListener('click', () => {
+        hideTip();
+        if (k.length === 10) jumpList({ y: k.slice(0, 4), m: String(+k.slice(5, 7)), day: k });
+        else jumpList({ y: k.slice(0, 4), m: String(+k.slice(5, 7)) });
+      });
+    });
+  }
+  function niceStep(max) {
+    const raw = max / 4, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const n = raw / p;
+    return Math.max(1, (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p);
+  }
+  function heatCell(n, max) {
+    if (!n) return '<td class="z">·</td>';
+    const a = 0.12 + 0.78 * (n / max);
+    return `<td class="num" style="background:rgba(var(--series-rgb),${a.toFixed(3)});color:${a > 0.55 ? '#fff' : 'inherit'}" title="${fmt(n)} 件">${fmt(n)}</td>`;
+  }
+  function renderCross(rows, units) {
+    const top = units.slice(0, 12).map(u => u[0]);
+    const cats = countBy(rows, r => r.category).map(x => x[0]).sort((a, b) => (a === OTHER) - (b === OTHER));
+    if (!top.length) { $('#cross').innerHTML = '<div class="empty">這段期間沒有資料</div>'; return; }
+    const m = {}; let max = 0;
+    rows.forEach(r => { if (top.indexOf(r.unit) < 0) return; const k = r.unit + '|' + r.category; m[k] = (m[k] || 0) + 1; max = Math.max(max, m[k]); });
+    $('#cross').innerHTML = `<table class="heat"><thead><tr><th></th>${cats.map(c => `<th>${esc(c)}</th>`).join('')}<th class="tot">合計</th></tr></thead><tbody>${top.map(u => `<tr><th title="${esc(u)}">${esc(u)}</th>${cats.map(c => heatCell(m[u + '|' + c], max)).join('')}<td class="tot num">${fmt(units.find(x => x[0] === u)[1])}</td></tr>`).join('')}</tbody></table>`;
+  }
+  $$('[data-ydim]').forEach(b => b.addEventListener('click', () => { S.ydim = b.dataset.ydim; $$('[data-ydim]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); renderYearCmp(); }));
+  function renderYearCmp() {
+    const f = S.sf, card = $('#yearCard');
+    const ys = years().slice().reverse();
+    if (ys.length < 2) { card.hidden = true; return; }
+    card.hidden = false;
+    const rows = S.rows.filter(r => (!f.m || +r.date.slice(5, 7) === +f.m) && (!f.t || typeOf(r) === f.t) && (!f.c || r.category === f.c));
+    const dimFn = S.ydim === 'unit' ? (r => r.unit) : S.ydim === 'category' ? (r => r.category) : typeOf;
+    const keys = countBy(rows, dimFn).slice(0, S.ydim === 'unit' ? 15 : 30).map(x => x[0]);
+    const m = {}, yt = {}; let max = 0;
+    rows.forEach(r => { const y = r.date.slice(0, 4), k = dimFn(r); yt[y] = (yt[y] || 0) + 1; if (keys.indexOf(k) < 0) return; const kk = k + '|' + y; m[kk] = (m[kk] || 0) + 1; max = Math.max(max, m[kk]); });
+    $('#yearCmp').innerHTML = `<table class="heat"><thead><tr><th></th>${ys.map(y => `<th>${y}${f.m ? ' 年 ' + f.m + ' 月' : ''}</th>`).join('')}</tr></thead><tbody>${keys.map(k => `<tr><th title="${esc(k)}">${esc(k)}</th>${ys.map(y => heatCell(m[k + '|' + y], max)).join('')}</tr>`).join('')}<tr><th class="tot">全部合計</th>${ys.map(y => `<td class="tot num">${fmt(yt[y] || 0)}</td>`).join('')}</tr></tbody></table>` + (S.ydim === 'unit' ? '<p class="sub" style="margin:8px 0 0">依總件數取前 15 個單位</p>' : '');
+  }
+  function renderRepeat(rows) {
+    const m = new Map();
+    rows.forEach(r => {
+      const name = (r.patient || '').trim(); if (!name || name === '未提供') return;
+      const k = name + '|' + (r.patientNo || '').replace(/\s.*/, '');
+      const e = m.get(k) || { name, n: 0, units: new Set(), last: '' };
+      e.n++; e.units.add(r.unit); if (r.date > e.last) e.last = r.date;
+      m.set(k, e);
+    });
+    const list = Array.from(m.values()).filter(e => e.n >= 2).sort((a, b) => b.n - a.n || (b.last > a.last ? 1 : -1)).slice(0, 15);
+    $('#repeat').innerHTML = list.length ? `<table class="plain"><thead><tr><th>病患</th><th class="n">次數</th><th>請託單位</th><th>最近</th></tr></thead><tbody>${list.map(e => `<tr style="cursor:pointer" data-q="${esc(e.name)}"><td style="white-space:nowrap">${esc(e.name)}</td><td class="n num">${e.n}</td><td>${esc(Array.from(e.units).join('、'))}</td><td class="num" style="white-space:nowrap">${esc(e.last)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">這段期間沒有重複請託的病患</div>';
+    $$('#repeat tr[data-q]').forEach(tr => tr.addEventListener('click', () => jumpList({ q: tr.dataset.q })));
+  }
+
+  /* ================= 匯入與整理 ================= */
+  function renderImport() {
+    const y = new Date().getFullYear();
+    if (!$('#impYear').options.length) fillSelect($('#impYear'), Array.from({ length: 8 }, (_, i) => String(y - i)), String(y), '今年');
+  }
+  $('#impPreviewBtn').addEventListener('click', async () => {
+    const text = $('#impText').value;
+    if (!text.trim()) { toast('請先貼上資料', true); return; }
+    const btn = $('#impPreviewBtn'); btn.disabled = true; btn.textContent = '分析中…';
+    try {
+      const pv = await api('apiImportPreview', { text, defaultYear: $('#impYear').value });
+      showPreview(pv);
+    } catch (err) { toast(err.message, true); }
+    finally { btn.disabled = false; btn.textContent = '預覽'; }
+  });
+  function showPreview(pv) {
+    const host = $('#impResult');
+    if (!pv.total) { host.innerHTML = '<div class="notice" style="margin-top:16px">找不到可匯入的資料。請確認有「日期」欄（例如 1/3），並包含年份列。</div>'; return; }
+    const chips = arr => `<div class="pv-chips">${arr.map(([k, n]) => `<span class="tag">${esc(k)} <b class="num">${fmt(n)}</b></span>`).join('')}</div>`;
+    const merged = pv.units.filter(u => u.variants.length);
+    host.innerHTML = `
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:4px">
+        <div class="notice ok">可以匯入 <b class="num">${fmt(pv.total)}</b> 筆，整理成 <b class="num">${fmt(pv.units.length)}</b> 個單位${pv.skippedCount ? `；有 ${pv.skippedCount} 列看不懂，會略過（見最下面）` : ''}。</div>
+        <h3 style="margin-top:14px">各年件數</h3>${chips(pv.byYear)}
+        <h3>請託事項（自動分類）</h3>${chips(pv.categories)}
+        <h3>單位類別</h3>${chips(pv.types)}
+        <h3>處理進度</h3>${chips(pv.statuses)}
+        <h3>承辦人</h3>${chips(pv.owners)}
+        <h3>單位名稱合併（${merged.length} 個單位有多種寫法）</h3>
+        <div class="pv-scroll" style="margin-top:8px"><table class="plain"><thead><tr><th>統一後的名稱</th><th>類別</th><th class="n">筆數</th><th>合併了這些寫法</th></tr></thead><tbody>
+          ${pv.units.map(u => `<tr><td>${esc(u.name)}${u.isNew ? '' : ' <span class="tag">已在清單</span>'}</td><td>${esc(u.type)}</td><td class="n num">${fmt(u.count)}</td><td style="color:var(--ink-2);font-size:13px">${esc(u.variants.join('、'))}</td></tr>`).join('')}
+        </tbody></table></div>
+        ${pv.otherSamples.length ? `<h3 style="margin-top:14px">歸到「其他」的請託事項</h3><p class="sub">原文會保留在「其他說明」。若有該歸類的，可在試算表「選項」B 欄加關鍵字後再預覽一次。</p>${chips(pv.otherSamples)}` : ''}
+        ${pv.skippedCount ? `<h3 style="margin-top:14px">略過的列（${pv.skippedCount}）</h3><div class="pv-scroll" style="max-height:200px"><table class="plain"><tbody>${pv.skipped.map(s => `<tr><td class="num" style="white-space:nowrap">第 ${s.line} 列</td><td style="font-size:13px">${esc(s.text)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+        <div style="padding-top:16px;display:flex;flex-direction:column;gap:10px">
+          ${pv.existingImported ? `<div class="notice">之前已經匯入過 <b>${fmt(pv.existingImported)}</b> 筆。<label style="display:block;margin-top:6px"><input type="radio" name="impMode" value="replace" checked> 取代先前匯入的資料（網頁上登記的不受影響）</label><label style="display:block"><input type="radio" name="impMode" value="append"> 另外加入（會重複）</label></div>` : ''}
+          <div><button class="btn primary" id="impCommitBtn">確認匯入 ${fmt(pv.total)} 筆</button></div>
+        </div>
+      </div>`;
+    $('#impCommitBtn').addEventListener('click', async () => {
+      const mode = ($('input[name=impMode]:checked') || {}).value;
+      const btn = $('#impCommitBtn'); btn.disabled = true; btn.textContent = '匯入中…';
+      try {
+        const r = await api('apiImportCommit', { text: $('#impText').value, defaultYear: $('#impYear').value, replace: mode === 'replace', append: mode === 'append' });
+        host.innerHTML = `<div class="notice ok" style="margin-top:16px">已匯入 <b>${fmt(r.imported)}</b> 筆${r.removed ? '（取代先前的 ' + fmt(r.removed) + ' 筆）' : ''}。可以到「統計分析」看看。</div>`;
+        $('#impText').value = '';
+        await reload(false);
+      } catch (err) { toast(err.message, true); btn.disabled = false; btn.textContent = '確認匯入'; }
+    });
+  }
+  $('#renormBtn').addEventListener('click', async () => {
+    const btn = $('#renormBtn'); btn.disabled = true;
+    try {
+      const r = await api('apiRenormalize');
+      toast('已更新 ' + fmt(r.changed) + ' 筆紀錄的單位名稱／類別');
+      await reload(false);
+    } catch (err) { toast(err.message, true); }
+    finally { btn.disabled = false; }
+  });
+
+  /* ================= 啟動 ================= */
+  const saved = store.get('pass');
+  if (saved) {
+    S.pass = saved;
+    api('apiLogin').then(enterApp).catch(() => { store.set('pass', ''); S.pass = ''; $('#passInput').focus(); });
+  } else {
+    $('#passInput').focus();
+  }
+})();
+</script>
+</body>
+</html>
