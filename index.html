@@ -7,7 +7,8 @@
 <title>請託登記｜亞東醫院公關室</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%23f4ebe4%27/%3E%3Cellipse cx=%2729%27 cy=%2739%27 rx=%2716%27 ry=%2713%27 fill=%27%239fb2c1%27/%3E%3Ccircle cx=%2737%27 cy=%2727%27 r=%2711%27 fill=%27%239fb2c1%27/%3E%3Cellipse cx=%2732%27 cy=%2743%27 rx=%2710%27 ry=%277.5%27 fill=%27%23fbf5ef%27/%3E%3Ccircle cx=%2740.5%27 cy=%2725.5%27 r=%272.2%27 fill=%27%233b3834%27/%3E%3Cpath d=%27M46.5 26 L52 28.2 L46.5 30.2 Z%27 fill=%27%23d9a66f%27/%3E%3Crect x=%2744.5%27 y=%2731%27 width=%2715%27 height=%2710.5%27 rx=%271.6%27 fill=%27%23fffaf4%27 stroke=%27%23b27a6e%27 stroke-width=%271.6%27/%3E%3C/svg%3E">
 <style>
   /* ===== 莫蘭迪色系 ===== */
   :root {
@@ -22,7 +23,8 @@
     --c1: #7d93a6; --c2: #a3a78f; --c3: #c4a28f; --c4: #9d8ca8; --c5: #c09a9a; --c6: #8fa79c; --c7: #b2aaa0;
     --shadow: 0 1px 2px rgba(59, 56, 52, .04), 0 8px 24px rgba(59, 56, 52, .06);
     --radius: 16px;
-    --font: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif;
+    --font: "Huninn", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Heiti TC", system-ui, sans-serif;
+    --serif: "Huninn", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; /* 標題：粉圓體（只有一種粗細，不加粗） */
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -57,13 +59,13 @@
   .num { font-variant-numeric: tabular-nums; }
   svg { flex: none; }
 
-  .seal { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--seal); color: #fff; font-weight: 700; font-size: 19px; flex: none; }
+  .seal { display: block; width: 42px; height: 42px; flex: none; filter: drop-shadow(0 1px 2px rgba(59, 56, 52, .08)); }
 
   /* ===== 登入 ===== */
   #login { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
   .login-card { width: min(380px, 100%); background: var(--surface); border-radius: 22px; padding: 38px 30px 30px; box-shadow: var(--shadow); text-align: center; }
-  .login-card .seal { width: 56px; height: 56px; font-size: 30px; border-radius: 16px; margin: 0 auto 16px; }
-  .login-card h1 { margin: 0; font-size: 24px; letter-spacing: .1em; font-weight: 700; }
+  .login-card .seal { width: 76px; height: 76px; margin: 0 auto 14px; }
+  .login-card h1 { margin: 0; font: 400 26px/1.4 var(--serif); letter-spacing: .16em; }
   .login-card p { margin: 4px 0 26px; color: var(--ink-3); font-size: 14px; letter-spacing: .05em; }
   .login-card input { text-align: center; font-size: 20px; letter-spacing: .3em; padding: 12px; }
   .login-card .btn { width: 100%; margin-top: 14px; padding: 12px; font-size: 16px; }
@@ -73,13 +75,13 @@
   .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
   .side { background: var(--side); padding: 22px 16px; display: flex; flex-direction: column; gap: 26px; position: sticky; top: 0; height: 100vh; }
   .brand { display: flex; align-items: center; gap: 11px; padding: 0 6px; }
-  .brand b { display: block; font-size: 18px; letter-spacing: .08em; line-height: 1.3; }
-  .brand small { display: block; color: var(--ink-3); font-size: 12px; letter-spacing: .05em; }
+  .brand b { display: block; font: 400 19px/1.3 var(--serif); letter-spacing: .12em; }
+  .brand small { display: block; color: var(--ink-3); font-size: 12px; letter-spacing: .14em; }
   nav.tabs { display: flex; flex-direction: column; gap: 4px; }
   nav.tabs button { display: flex; align-items: center; gap: 12px; border: 0; background: none; padding: 10px 14px; border-radius: 12px; font-size: 15px; color: var(--ink-2); cursor: pointer; text-align: left; }
   nav.tabs button svg { width: 19px; height: 19px; opacity: .8; }
   nav.tabs button:hover { background: color-mix(in srgb, var(--surface) 60%, transparent); color: var(--ink); }
-  nav.tabs button[aria-current="page"] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+  nav.tabs button[aria-current="page"] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: inset 3px 0 0 var(--seal), 0 1px 2px rgba(0, 0, 0, .04); }
   nav.tabs button[aria-current="page"] svg { color: var(--accent); opacity: 1; }
   .side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
   .user-chip { display: flex; align-items: center; gap: 10px; border: 0; background: var(--surface); border-radius: 14px; padding: 10px 12px; cursor: pointer; text-align: left; }
@@ -93,12 +95,12 @@
 
   main { padding: 30px 36px 60px; min-width: 0; max-width: 1320px; width: 100%; }
   .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-  .view-head h2 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: .04em; }
+  .view-head h2 { margin: 0; font: 400 27px/1.35 var(--serif); letter-spacing: .08em; }
   .view-head p { margin: 4px 0 0; color: var(--ink-3); font-size: 14px; }
 
-  .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
   .card-pad { padding: 22px 24px; }
-  .card h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .card h3 { margin: 0; font: 400 16.5px/1.5 var(--serif); letter-spacing: .05em; }
   .card .sub { margin: 2px 0 16px; color: var(--ink-3); font-size: 13px; }
 
   /* ===== 表單元件 ===== */
@@ -142,8 +144,8 @@
   .fsec { padding: 22px 26px; border-top: 1px solid var(--line); }
   .fsec:first-child { border-top: 0; }
   .fsec-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-  .fsec-head i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-wash); color: var(--accent); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
-  .fsec-head b { font-size: 15px; letter-spacing: .04em; }
+  .fsec-head i { font: 400 13px/1 var(--serif); font-style: normal; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--seal); color: var(--seal); display: grid; place-items: center; }
+  .fsec-head b { font: 400 16px/1.4 var(--serif); letter-spacing: .08em; }
   .fgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 16px; }
   .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c6 { grid-column: 1 / -1; }
   .unit-hint { font-size: 12.5px; color: var(--ink-3); min-height: 18px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -175,7 +177,7 @@
   .mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .mini-kpi { background: var(--surface); border: 0; border-radius: 14px; padding: 14px 14px 12px; cursor: pointer; text-align: left; box-shadow: var(--shadow); }
   .mini-kpi:hover { outline: 2px solid var(--accent-wash); }
-  .mini-kpi b { display: block; font-size: 26px; line-height: 1.15; font-weight: 700; }
+  .mini-kpi b { display: block; font: 400 27px/1.15 var(--serif); }
   .mini-kpi span { font-size: 12.5px; color: var(--ink-3); }
   .mini-kpi.warn b { color: var(--warn); }
   .list-mini { display: flex; flex-direction: column; }
@@ -229,7 +231,7 @@
   .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
   .kpi { padding: 18px 20px; }
   .kpi .l { font-size: 13px; color: var(--ink-2); }
-  .kpi .v { font-size: 34px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+  .kpi .v { font: 400 34px/1.25 var(--serif); letter-spacing: .01em; }
   .kpi .d { font-size: 12.5px; color: var(--ink-3); }
   .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .stat-grid .wide { grid-column: 1 / -1; }
@@ -291,7 +293,7 @@
   dialog { border: 0; border-radius: 20px; padding: 0; width: min(880px, calc(100vw - 24px)); max-height: calc(100vh - 32px); background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgba(0, 0, 0, .25); }
   dialog::backdrop { background: rgba(40, 36, 32, .4); }
   .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 26px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; }
-  .dlg-head h3 { margin: 0; font-size: 17px; }
+  .dlg-head h3 { margin: 0; font: 400 17px/1.4 var(--serif); letter-spacing: .05em; }
   .dlg-body { padding: 20px 26px 24px; }
   #editHost .rec-form .fsec:first-child { padding-top: 18px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -322,10 +324,10 @@
     .shell { display: block; }
     .side { position: sticky; top: 0; z-index: 20; height: auto; flex-direction: row; align-items: center; padding: 10px 16px; gap: 10px; border-bottom: 1px solid var(--line); }
     .brand small { display: none; }
-    .brand .seal { width: 32px; height: 32px; font-size: 17px; }
+    .brand .seal { width: 34px; height: 34px; }
     nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; flex-direction: row; gap: 0; background: var(--surface); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
     nav.tabs button { flex: 1; flex-direction: column; gap: 2px; font-size: 11.5px; padding: 6px 2px; text-align: center; }
-    nav.tabs button[aria-current="page"] { box-shadow: none; background: var(--accent-wash); }
+    nav.tabs button[aria-current="page"] { box-shadow: inset 0 2px 0 var(--seal); background: var(--accent-wash); }
     .side-foot { margin: 0 0 0 auto; flex-direction: row; align-items: center; gap: 4px; }
     .user-chip { padding: 4px 10px 4px 4px; border-radius: 999px; }
     .user-chip .av { width: 28px; height: 28px; font-size: 13px; }
@@ -376,11 +378,33 @@
 </style>
 </head>
 <body>
+<!-- 圖示：叼著信的小鳥 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-bird" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="18" fill="#f4ebe4"/>
+    <path d="M15 37 L5 31 L8 42 Z" fill="#7f95a8"/>
+    <ellipse cx="29" cy="39" rx="16" ry="13" fill="#9fb2c1"/>
+    <circle cx="37" cy="27" r="11" fill="#9fb2c1"/>
+    <ellipse cx="32" cy="43" rx="10" ry="7.5" fill="#fbf5ef"/>
+    <ellipse cx="22" cy="38" rx="9" ry="5.5" transform="rotate(-25 22 38)" fill="#7f95a8"/>
+    <path d="M35 17 q1.5 -5 6 -3.5" fill="none" stroke="#7f95a8" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="40.5" cy="25.5" r="2" fill="#3b3834"/>
+    <circle cx="41.2" cy="24.8" r=".7" fill="#fff"/>
+    <ellipse cx="43" cy="30.5" rx="2.6" ry="1.6" fill="#e6aaa2" opacity=".85"/>
+    <path d="M46.5 26 L52 28.2 L46.5 30.2 Z" fill="#d9a66f"/>
+    <g transform="rotate(-8 52 35)">
+      <rect x="44.5" y="30" width="15" height="10.5" rx="1.6" fill="#fffaf4" stroke="#b27a6e" stroke-width="1.2"/>
+      <path d="M45 31 L52 36 L59 31" fill="none" stroke="#b27a6e" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M52 39.2 c-1.6 -1.1 -2.4 -1.9 -2.4 -2.7 c0 -.7 .6 -1.2 1.2 -1.2 c.5 0 .9 .3 1.2 .7 c.3 -.4 .7 -.7 1.2 -.7 c.6 0 1.2 .5 1.2 1.2 c0 .8 -.8 1.6 -2.4 2.7 z" fill="#c48d82"/>
+    </g>
+    <path d="M26 51.5 v3.5 M32 51.5 v3.5" stroke="#b8977a" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+</svg>
 
 <!-- 登入 -->
 <div id="login">
   <form class="login-card" id="loginForm" autocomplete="off">
-    <div class="seal" aria-hidden="true">託</div>
+    <svg class="seal" aria-hidden="true"><use href="#ico-bird"/></svg>
     <h1>請託登記</h1>
     <p>亞東醫院 公關室</p>
     <label class="f"><span>通行碼</span>
@@ -393,9 +417,9 @@
 <!-- 主畫面 -->
 <div id="app" class="shell" hidden>
   <aside class="side">
-    <div class="brand"><span class="seal" aria-hidden="true">託</span><div><b>請託登記</b><small>亞東醫院 公關室</small></div></div>
+    <div class="brand"><svg class="seal" aria-hidden="true"><use href="#ico-bird"/></svg><div><b>請託登記</b><small>亞東醫院 公關室</small></div></div>
     <nav class="tabs" aria-label="功能">
-      <button data-view="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>登記請託</span></button>
+      <button data-view="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>請託資料</span></button>
       <button data-view="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>請託紀錄</span></button>
       <button data-view="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-8"/></svg><span>統計分析</span></button>
       <button data-view="import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg><span>匯入整理</span></button>
@@ -415,7 +439,7 @@
 
     <!-- 登記 -->
     <section id="v-new" hidden>
-      <div class="view-head"><div><h2>登記請託</h2><p>請託單位打兩個字就會跳出常用單位，選了會自動帶入類別、請託人與電話。</p></div></div>
+      <div class="view-head"><div><h2>請託資料</h2><p>請託單位打兩個字就會跳出常用單位，選了會自動帶入類別、請託人與電話。</p></div></div>
       <div class="new-grid">
         <div class="card" id="newFormHost"></div>
         <div class="aside">
