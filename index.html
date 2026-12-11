@@ -211,6 +211,18 @@
   .pager { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 16px; color: var(--ink-2); font-size: 14px; }
 
   /* ===== 統計頁 ===== */
+  /* 年份／月份＋快速選擇 */
+  .period-bar { display: flex; gap: 14px 22px; flex-wrap: wrap; align-items: flex-end; margin: -6px 0 20px; }
+  .period-bar .f > span, .period-bar .f-label { font-size: 13px; }
+  .period-bar select { background-color: var(--surface); border-color: var(--line); height: 44px; }
+  .period-bar > label.f { min-width: 130px; }
+  .period-sel { display: flex; gap: 8px; }
+  .period-sel select { width: auto; min-width: 118px; }
+  .period-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; height: 44px; }
+  .period-seg button { border: 0; border-left: 1px solid var(--line); background: none; padding: 0 18px; cursor: pointer; color: var(--ink); font-size: 14.5px; white-space: nowrap; }
+  .period-seg button:first-child { border-left: 0; }
+  .period-seg button:hover { background: var(--field); }
+  .period-seg button[aria-pressed="true"] { background: var(--ok-wash); color: var(--ok); font-weight: 700; }
   .stat-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
   .stat-controls .f { min-width: 120px; }
   .stat-controls select { background-color: var(--surface); }
@@ -327,6 +339,11 @@
     .form-actions { padding: 16px 18px; }
     .meta { padding: 0 18px 16px; }
     .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+    .period-bar { gap: 12px; }
+    .period-bar > .f { flex: 1 1 100%; }
+    .period-sel select { flex: 1; min-width: 0; }
+    .period-seg { display: flex; width: 100%; }
+    .period-seg button { flex: 1; padding: 0 4px; font-size: 13px; }
     .frow { flex-wrap: wrap; gap: 14px 12px; }
     .frow > .f { flex: 1 1 calc(50% - 6px); }
     .frow > .f:nth-child(n+3) { flex-basis: 100%; }
@@ -350,7 +367,7 @@
     .cols { height: 180px; }
   }
   @media print {
-    .side, .stat-controls .btn, .more-btn, #toast, .seg { display: none !important; }
+    .side, .stat-controls .btn, .more-btn, #toast, .seg, .period-seg, #printBtn, #csvBtn { display: none !important; }
     .shell { display: block; }
     body { background: #fff; }
     .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
@@ -425,11 +442,11 @@
     <section id="v-list" hidden>
       <div class="view-head">
         <div><h2>請託紀錄</h2><p>點任一筆可以修改或刪除。</p></div>
-        <div class="stat-controls">
-          <label class="f"><span>年份</span><select id="fy"></select></label>
-          <label class="f"><span>月份</span><select id="fm"></select></label>
-          <button class="btn" id="csvBtn">下載 CSV</button>
-        </div>
+        <button class="btn" id="csvBtn">下載 CSV</button>
+      </div>
+      <div class="period-bar">
+        <div class="f"><span class="f-label">年份 / 月份</span><div class="period-sel"><select id="fy" aria-label="年份"></select><select id="fm" aria-label="月份"></select></div></div>
+        <div class="f"><span class="f-label">快速選擇</span><div class="period-seg" data-period="list" role="group" aria-label="快速選擇月份"><button data-step="-1">◀ 上個月</button><button data-step="0">本月</button><button data-step="1">下個月 ▶</button><button data-step="all">全部月份</button></div></div>
       </div>
       <div class="card">
         <div class="filters" id="filters">
@@ -456,13 +473,13 @@
     <section id="v-stats" hidden>
       <div class="view-head">
         <div><h2>統計分析</h2><p id="statsScope"></p></div>
-        <div class="stat-controls">
-          <label class="f"><span>年份</span><select id="sy"></select></label>
-          <label class="f"><span>月份</span><select id="sm"></select></label>
-          <label class="f"><span>單位類別</span><select id="st"></select></label>
-          <label class="f"><span>請託事項</span><select id="sc"></select></label>
-          <button class="btn" id="printBtn">列印</button>
-        </div>
+        <button class="btn" id="printBtn">列印</button>
+      </div>
+      <div class="period-bar">
+        <div class="f"><span class="f-label">年份 / 月份</span><div class="period-sel"><select id="sy" aria-label="年份"></select><select id="sm" aria-label="月份"></select></div></div>
+        <div class="f"><span class="f-label">快速選擇</span><div class="period-seg" data-period="stats" role="group" aria-label="快速選擇月份"><button data-step="-1">◀ 上個月</button><button data-step="0">本月</button><button data-step="1">下個月 ▶</button><button data-step="all">全部月份</button></div></div>
+        <label class="f"><span>單位類別</span><select id="st"></select></label>
+        <label class="f"><span>請託事項</span><select id="sc"></select></label>
       </div>
       <div class="kpis">
         <div class="card kpi"><div class="l">請託件數</div><div class="v num" id="kTotal">0</div><div class="d" id="kTotalD"></div></div>
@@ -731,8 +748,12 @@
 
   /* ================= 頁面切換 ================= */
   $$('nav.tabs button').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
-  function go(view) {
+  // 進入「請託紀錄」「統計分析」時預設本月；從統計點進紀錄（keep）則沿用帶過來的條件
+  function thisMonth() { const t = today(); return { y: t.slice(0, 4), m: String(+t.slice(5, 7)) }; }
+  function go(view, keep) {
     if (!['new', 'list', 'stats', 'import'].includes(view)) view = 'new';
+    if (!keep && view === 'list') { S.f = Object.assign({ q: '', t: '', u: '', c: '', s: '', o: '', day: '' }, thisMonth()); S.page = 1; }
+    if (!keep && view === 'stats') S.sf = Object.assign({ t: '', c: '' }, thisMonth());
     S.view = view;
     $$('nav.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.view === view ? 'page' : 'false'));
     $$('main > section').forEach(s => { s.hidden = s.id !== 'v-' + view; });
@@ -1021,7 +1042,7 @@
     if (b.dataset.jump === 'today') { S.f.y = t.slice(0, 4); S.f.m = String(+t.slice(5, 7)); S.f.day = t; }
     if (b.dataset.jump === 'month') { S.f.y = t.slice(0, 4); S.f.m = String(+t.slice(5, 7)); }
     if (b.dataset.jump === 'pending') { S.f.s = 'wait'; }
-    S.page = 1; go('list');
+    S.page = 1; go('list', true);
   }));
 
   /* ================= 紀錄頁 ================= */
@@ -1059,8 +1080,7 @@
   }
   function renderList() {
     const f = S.f;
-    fillSelect($('#fy'), years(), f.y, '全部');
-    fillSelect($('#fm'), Array.from({ length: 12 }, (_, i) => [String(i + 1), (i + 1) + ' 月']), f.m, '全部');
+    fillPeriod('list', f);
     fillSelect($('#ft'), S.options.unitTypes, f.t, '全部');
     const scope = applyFilters(S.rows, Object.assign({}, f, { u: '' }));
     const unitOpts = countBy(scope, r => r.unit).map(([u, n]) => [u, u + '（' + n + '）']);
@@ -1091,11 +1111,49 @@
   }
   $('#listBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) openEdit(+tr.dataset.id); });
   $('#pager').addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b && !b.disabled) { S.page = +b.dataset.pg; renderList(); $('#v-list').scrollIntoView(); } });
-  const fmap = { fy: 'y', fm: 'm', ft: 't', fu: 'u', fc: 'c', fs: 's', fo: 'o' };
+  /* ---- 年份／月份＋快速選擇（紀錄、統計共用） ---- */
+  const PERIOD = {
+    list: { y: '#fy', m: '#fm', st: () => S.f, render: () => { S.f.day = ''; S.page = 1; renderList(); } },
+    stats: { y: '#sy', m: '#sm', st: () => S.sf, render: () => renderStats() }
+  };
+  function fillPeriod(key, f) {
+    const P = PERIOD[key], ys = years(), ty = today().slice(0, 4);
+    [ty, f.y].forEach(y => { if (y && ys.indexOf(y) < 0) ys.push(y); }); // 今年、以及按「下個月」跨到還沒有資料的年份
+    ys.sort().reverse();
+    fillSelect($(P.y), ys.map(y => [y, y + ' 年']), f.y, '全部年份');
+    fillSelect($(P.m), Array.from({ length: 12 }, (_, i) => [String(i + 1), (i + 1) + ' 月']), f.m, '全部月份');
+    const tm = thisMonth();
+    $$('[data-period="' + key + '"] button').forEach(b => {
+      const on = b.dataset.step === '0' ? (f.y === tm.y && f.m === tm.m) : b.dataset.step === 'all' ? !f.m : false;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  Object.keys(PERIOD).forEach(key => {
+    const P = PERIOD[key];
+    $(P.y).addEventListener('change', e => { P.st().y = e.target.value; P.render(); });
+    $(P.m).addEventListener('change', e => { P.st().m = e.target.value; P.render(); });
+    $$('[data-period="' + key + '"] button').forEach(b => b.addEventListener('click', () => {
+      const f = P.st(), tm = thisMonth(), step = b.dataset.step;
+      if (step === 'all') f.m = '';
+      else if (step === '0') { f.y = tm.y; f.m = tm.m; }
+      else {
+        // 以目前選的月份為準往前／往後一個月；沒選月份時從本月（或該年 1 月／12 月）開始
+        let y = +(f.y || tm.y), m = +f.m;
+        if (!m) m = (y === +tm.y) ? +tm.m : (+step > 0 ? 0 : 13);
+        m += +step;
+        if (m < 1) { m = 12; y--; } else if (m > 12) { m = 1; y++; }
+        f.y = String(y); f.m = String(m);
+      }
+      P.render();
+    }));
+  });
+
+  const fmap = { ft: 't', fu: 'u', fc: 'c', fs: 's', fo: 'o' };
   Object.keys(fmap).forEach(id => $('#' + id).addEventListener('change', e => { S.f[fmap[id]] = e.target.value; S.f.day = ''; S.page = 1; renderList(); }));
   let qTimer;
   $('#fq').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { S.f.q = e.target.value; S.page = 1; renderList(); }, 200); });
-  $('#fClear').addEventListener('click', () => { S.f = { q: '', y: '', m: '', t: '', u: '', c: '', s: '', o: '' }; S.page = 1; renderList(); });
+  // 清除：年月保留，只清其他條件
+  $('#fClear').addEventListener('click', () => { S.f = { q: '', y: S.f.y, m: S.f.m, t: '', u: '', c: '', s: '', o: '', day: '' }; S.page = 1; renderList(); });
 
   $('#csvBtn').addEventListener('click', () => {
     const head = ['編號', '請託日期', '請託單位', '單位類別', '類別說明', '原請託人／轉介', '請託人', '聯絡電話', '病患姓名', '病歷號／證號', '請託事項', '其他說明／原始內容', '處理進度', '處理結果／備註', '承辦人', '登記時間', '最後更新', '更新者', '來源'];
@@ -1144,14 +1202,13 @@
     if (more) more.addEventListener('click', () => opts.onMore && opts.onMore());
   }
   function jumpList(extra) {
-    S.f = Object.assign({ q: '', y: S.sf.y, m: S.sf.m, t: S.sf.t, u: '', c: S.sf.c, s: '', o: '' }, extra);
-    S.page = 1; go('list');
+    S.f = Object.assign({ q: '', y: S.sf.y, m: S.sf.m, t: S.sf.t, u: '', c: S.sf.c, s: '', o: '', day: '' }, extra);
+    S.page = 1; go('list', true);
   }
   function renderStats() {
     const f = S.sf;
     const ys = years();
-    fillSelect($('#sy'), ys, f.y, '全部年份');
-    fillSelect($('#sm'), Array.from({ length: 12 }, (_, i) => [String(i + 1), (i + 1) + ' 月']), f.m, '全年');
+    fillPeriod('stats', f);
     fillSelect($('#st'), S.options.unitTypes, f.t, '全部');
     fillSelect($('#sc'), S.options.categories, f.c, '全部');
     const rows = statsRows();
@@ -1197,7 +1254,7 @@
     renderYearCmp();
     renderRepeat(rows);
   }
-  ['sy', 'sm', 'st', 'sc'].forEach(id => $('#' + id).addEventListener('change', e => { S.sf[{ sy: 'y', sm: 'm', st: 't', sc: 'c' }[id]] = e.target.value; renderStats(); }));
+  ['st', 'sc'].forEach(id => $('#' + id).addEventListener('change', e => { S.sf[{ st: 't', sc: 'c' }[id]] = e.target.value; renderStats(); }));
   $('#printBtn').addEventListener('click', () => window.print());
 
   function renderTrend(rows) {
