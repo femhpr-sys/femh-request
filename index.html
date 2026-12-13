@@ -18,6 +18,7 @@
     --line: #e5e0d8; --line-2: #d4cdc2;
     --accent: #5f7383; --accent-2: #4d5f6d; --accent-wash: #e5eaed; --on-accent: #ffffff;
     --series: #6f8798; --series-rgb: 111, 135, 152;
+    --yr0: #98aec0; --yr1: #7591a9; --yr2: #56738d; --yr3: #3c5873; /* 各年：舊→新，由淺到深 */
     --ok: #56704f; --ok-wash: #e4eadf; --warn: #94703f; --warn-wash: #f3eadc; --bad: #9b5f57; --bad-wash: #f3e3df;
     --seal: #b27a6e;
     --c1: #7d93a6; --c2: #a3a78f; --c3: #c4a28f; --c4: #9d8ca8; --c5: #c09a9a; --c6: #8fa79c; --c7: #b2aaa0;
@@ -34,6 +35,7 @@
       --line: #3a3632; --line-2: #4a4540;
       --accent: #a5b6c3; --accent-2: #c0ced8; --accent-wash: #343b41; --on-accent: #1d2226;
       --series: #93a9b9; --series-rgb: 147, 169, 185;
+      --yr0: #3f5d79; --yr1: #5b7b97; --yr2: #7e9bb3; --yr3: #a7bccc;
       --ok: #aac3a4; --ok-wash: #2f392d; --warn: #d8b78d; --warn-wash: #3d3326; --bad: #dba59c; --bad-wash: #41302c;
       --seal: #c48d82;
       --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .25);
@@ -46,6 +48,7 @@
     --line: #3a3632; --line-2: #4a4540;
     --accent: #a5b6c3; --accent-2: #c0ced8; --accent-wash: #343b41; --on-accent: #1d2226;
     --series: #93a9b9; --series-rgb: 147, 169, 185;
+    --yr0: #3f5d79; --yr1: #5b7b97; --yr2: #7e9bb3; --yr3: #a7bccc;
     --ok: #aac3a4; --ok-wash: #2f392d; --warn: #d8b78d; --warn-wash: #3d3326; --bad: #dba59c; --bad-wash: #41302c;
     --seal: #c48d82;
     --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 8px 24px rgba(0, 0, 0, .25);
@@ -70,6 +73,10 @@
   .login-card input { text-align: center; font-size: 20px; letter-spacing: .3em; padding: 12px; }
   .login-card .btn { width: 100%; margin-top: 14px; padding: 12px; font-size: 16px; }
   .login-err { color: var(--bad); font-size: 14px; min-height: 22px; margin-top: 10px; }
+  .login-checking { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 26px 0 8px; color: var(--ink-2); font-size: 15px; }
+  .dot-pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--seal); animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .dot-pulse { animation: none; } }
 
   /* ===== 外框：左側導覽 ===== */
   .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
@@ -264,6 +271,22 @@
   .col:hover .b { background: color-mix(in srgb, var(--series) 70%, var(--ink)); }
   .col-labels { display: flex; gap: 2px; margin: 6px 0 0 34px; }
   .col-labels span { flex: 1; text-align: center; font-size: 11.5px; color: var(--ink-3); min-width: 0; white-space: nowrap; }
+  /* 各年每月（群組直條） */
+  .glegend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink-2); margin: 2px 0 12px; }
+  .glegend i, table.ytbl th i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .gcols-in { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 10px; }
+  .gcol { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; min-width: 0; }
+  .gb { flex: 1; max-width: 16px; border-radius: 3px 3px 0 0; cursor: pointer; }
+  .gb:hover { filter: brightness(.88); }
+  .gb.none { visibility: hidden; }
+  .gb.on, .glegend i.on { background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .5) 0 2px, transparent 2px 6px); outline: 1px dashed var(--ink-3); outline-offset: 1px; }
+  table.ytbl { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 18px; }
+  table.ytbl th, table.ytbl td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  table.ytbl thead th { color: var(--ink-3); font-weight: 400; font-size: 12.5px; background: color-mix(in srgb, var(--field) 50%, var(--surface)); }
+  table.ytbl tbody th { text-align: left; font-weight: 400; }
+  table.ytbl td.tot { font-weight: 700; }
+  table.ytbl td.na { color: var(--ink-3); }
+  table.ytbl td.on { color: var(--ink-3); font-style: italic; }
 
   table.heat { border-collapse: separate; border-spacing: 3px; font-size: 13px; width: 100%; }
   table.heat th { font-weight: 500; color: var(--ink-2); padding: 4px 6px; font-size: 12.5px; }
@@ -369,6 +392,9 @@
     .bar-row { grid-template-columns: minmax(80px, 40%) 1fr 38px; }
     .bar-row .p { display: none; }
     .cols { height: 180px; }
+    .gcols-in { gap: 3px; }
+    .gcol { gap: 1px; }
+    .col-labels span { font-size: 10.5px; }
   }
   @media print {
     .side, .stat-controls .btn, .more-btn, #toast, .seg, .period-seg, #printBtn, #csvBtn { display: none !important; }
@@ -409,9 +435,12 @@
     <svg class="seal" aria-hidden="true"><use href="#ico-bird"/></svg>
     <h1>請託登記</h1>
     <p>亞東醫院 公關室</p>
-    <label class="f"><span>通行碼</span>
-      <input type="password" id="passInput" inputmode="numeric" autocomplete="current-password" required></label>
-    <button class="btn primary" type="submit" id="loginBtn">進入</button>
+    <div id="loginFields">
+      <label class="f"><span>通行碼</span>
+        <input type="password" id="passInput" inputmode="numeric" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit" id="loginBtn">進入</button>
+    </div>
+    <div class="login-checking" id="loginChecking" hidden><span class="dot-pulse"></span>正在登入…</div>
     <div class="login-err" id="loginErr" role="alert"></div>
   </form>
 </div>
@@ -508,21 +537,18 @@
         <label class="f"><span>請託事項</span><select id="sc"></select></label>
       </div>
       <div class="kpis">
-        <div class="card kpi"><div class="l">請託件數</div><div class="v num" id="kTotal">0</div><div class="d" id="kTotalD"></div></div>
-        <div class="card kpi"><div class="l">請託單位數</div><div class="v num" id="kUnits">0</div><div class="d" id="kUnitsD"></div></div>
-        <div class="card kpi"><div class="l">平均每月</div><div class="v num" id="kAvg">0</div><div class="d" id="kAvgD"></div></div>
-        <div class="card kpi"><div class="l">尚未回覆</div><div class="v num" id="kPend">0</div><div class="d" id="kPendD"></div></div>
+        <div class="card kpi"><div class="l" id="kTotalL">本月請託件數</div><div class="v num" id="kTotal">0</div><div class="d" id="kTotalD"></div></div>
+        <div class="card kpi"><div class="l" id="kUnitsL">本月請託單位數</div><div class="v num" id="kUnits">0</div><div class="d" id="kUnitsD"></div></div>
+        <div class="card kpi"><div class="l" id="kAvgL">每年平均每月</div><div class="v num" id="kAvg">0</div><div class="d" id="kAvgD"></div></div>
+        <div class="card kpi"><div class="l" id="kPendL">尚未回覆</div><div class="v num" id="kPend">0</div><div class="d" id="kPendD"></div></div>
       </div>
       <div class="stat-grid">
-        <div class="card card-pad wide"><h3 id="trendTitle">每月請託件數</h3><p class="sub">點直條可以看當月紀錄</p><div id="trend"></div></div>
-        <div class="card card-pad"><h3>請託單位排行</h3><p class="sub">點一下看該單位所有紀錄</p><div id="byUnit"></div></div>
-        <div class="card card-pad"><h3>請託事項</h3><p class="sub">各項目件數與占比</p><div id="byCat"></div></div>
-        <div class="card card-pad"><h3>單位類別</h3><p class="sub">立委、議員、政府機關、媒體</p><div id="byType"></div></div>
-        <div class="card card-pad"><h3>承辦人</h3><p class="sub">各承辦人處理件數</p><div id="byOwner"></div></div>
-        <div class="card card-pad wide"><h3>請託單位 × 請託事項</h3><p class="sub">前 12 名單位各項目的件數，顏色越深件數越多</p><div class="tbl-wrap" id="cross"></div></div>
-        <div class="card card-pad wide" id="yearCard"><div class="card-head"><div><h3>年度比較</h3><p class="sub">各年件數</p></div><div class="seg" role="group" aria-label="比較方式"><button data-ydim="unit" aria-pressed="true">依單位</button><button data-ydim="category" aria-pressed="false">依請託事項</button><button data-ydim="unitType" aria-pressed="false">依單位類別</button></div></div><div class="tbl-wrap" id="yearCmp"></div></div>
-        <div class="card card-pad"><h3>原請託人（轉介）</h3><p class="sub">經國會聯絡組、衛生局轉來時的原請託人</p><div id="byRef"></div></div>
-        <div class="card card-pad"><h3>多次請託的病患</h3><p class="sub">同一位病患被請託 2 次以上</p><div class="tbl-wrap" id="repeat"></div></div>
+        <div class="card card-pad wide"><h3>各年每月請託件數</h3><p class="sub">同一個月份並排比較各年，點直條可以看那個月的紀錄</p><div id="trend"></div></div>
+        <div class="card card-pad"><h3 data-yt>請託單位排行</h3><p class="sub">點一下看該單位所有紀錄</p><div id="byUnit"></div></div>
+        <div class="card card-pad"><h3 data-yt>請託事項</h3><p class="sub">各項目件數與占比</p><div id="byCat"></div></div>
+        <div class="card card-pad"><h3 data-yt>單位類別</h3><p class="sub">立委、議員、政府機關、媒體</p><div id="byType"></div></div>
+        <div class="card card-pad"><h3 data-yt>多次請託的病患</h3><p class="sub">同一位病患被請託 2 次以上</p><div class="tbl-wrap" id="repeat"></div></div>
+        <div class="card card-pad wide"><h3 data-yt>請託單位 × 請託事項</h3><p class="sub">前 12 名單位各項目的件數，顏色越深件數越多</p><div class="tbl-wrap" id="cross"></div></div>
       </div>
     </section>
 
@@ -673,19 +699,23 @@
     btn.disabled = true; $('#loginErr').textContent = '';
     try {
       await api('apiLogin');
-      store.set('pass', S.pass);
+      store.set('pass', S.pass); store.set('passAt', String(Date.now()));
       enterApp();
     } catch (err) {
       $('#loginErr').textContent = err.message;
     } finally { btn.disabled = false; }
   });
 
-  function logout() {
-    store.set('pass', '');
-    S.pass = ''; S.loadedAt = 0;
-    $('#app').hidden = true; $('#login').hidden = false;
+  function showLoginFields() {
+    $('#loginChecking').hidden = true; $('#loginFields').hidden = false;
     $('#passInput').value = '';
     $('#passInput').focus();
+  }
+  function logout() {
+    store.set('pass', ''); store.set('passAt', ''); $('#loginErr').textContent = '';
+    S.pass = ''; S.loadedAt = 0;
+    $('#app').hidden = true; $('#login').hidden = false;
+    showLoginFields();
   }
   $('#logoutBtn').addEventListener('click', logout);
 
@@ -1201,13 +1231,12 @@
   function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; const r = e.currentTarget.getBoundingClientRect(); tip.style.left = (r.left + r.width / 2) + 'px'; tip.style.top = r.top + 'px'; }
   function hideTip() { tip.hidden = true; }
 
-  function statsRows() {
+  // 統計範圍：最上面四格依「年份／月份」；下面的圖表與卡片統計「整年度」
+  const matchTC = r => (!S.sf.t || typeOf(r) === S.sf.t) && (!S.sf.c || r.category === S.sf.c);
+  function yearRows() { const f = S.sf; return S.rows.filter(r => (!f.y || r.date.slice(0, 4) === f.y) && matchTC(r)); }
+  function periodRows() { const f = S.sf; return yearRows().filter(r => !f.m || +r.date.slice(5, 7) === +f.m); }
+  function monthsOfYear(rows) {
     const f = S.sf;
-    return S.rows.filter(r => (!f.y || r.date.slice(0, 4) === f.y) && (!f.m || +r.date.slice(5, 7) === +f.m) && (!f.t || typeOf(r) === f.t) && (!f.c || r.category === f.c));
-  }
-  function monthsSpan(rows) {
-    const f = S.sf;
-    if (f.m) return 1;
     if (f.y) { const t = today(); return f.y === t.slice(0, 4) ? +t.slice(5, 7) : 12; }
     const ms = Array.from(new Set(rows.map(r => r.date.slice(0, 7)))).sort();
     if (!ms.length) return 1;
@@ -1235,98 +1264,95 @@
   }
   function renderStats() {
     const f = S.sf;
-    const ys = years();
     fillPeriod('stats', f);
     fillSelect($('#st'), S.options.unitTypes, f.t, '全部');
     fillSelect($('#sc'), S.options.categories, f.c, '全部');
-    const rows = statsRows();
+    const yr = yearRows(), rows = periodRows();
     const total = rows.length;
-    const scopeTxt = (f.y ? f.y + ' 年' : (ys.length ? ys[ys.length - 1] + '–' + ys[0] + ' 年' : '')) + (f.m ? ' ' + f.m + ' 月' : '') + (f.t ? '・' + f.t : '') + (f.c ? '・' + f.c : '');
-    $('#statsScope').textContent = '統計範圍：' + (scopeTxt || '全部') + '，共 ' + fmt(total) + ' 筆';
+    const tm = thisMonth();
+    const yLabel = f.y ? f.y + ' 年' : '全部年份';
+    const tc = (f.t ? '・' + f.t : '') + (f.c ? '・' + f.c : '');
+    const pName = f.m ? (f.y === tm.y && f.m === tm.m ? '本月' : (f.y ? f.y + ' 年 ' : '') + f.m + ' 月') : (f.y ? f.y + ' 年' : '全部');
+    $('#statsScope').textContent = '上方數字：' + pName + tc + '　下方圖表：' + yLabel + tc + '（' + fmt(yr.length) + ' 件）';
+    $('#kTotalL').textContent = pName + '請託件數';
+    $('#kUnitsL').textContent = pName + '請託單位數';
+    $('#kPendL').textContent = pName + '尚未回覆';
+    $$('[data-yt]').forEach(h => { h.dataset.base = h.dataset.base || h.textContent; h.textContent = yLabel + '　' + h.dataset.base; });
 
     $('#kTotal').textContent = fmt(total);
     let d = '';
     if (f.y) {
       const py = String(+f.y - 1), t = today();
       const sameYear = f.y === t.slice(0, 4);
-      const prev = S.rows.filter(r => r.date.slice(0, 4) === py && (!f.m || +r.date.slice(5, 7) === +f.m) && (!f.t || typeOf(r) === f.t) && (!f.c || r.category === f.c) && (!sameYear || f.m || r.date.slice(5) <= t.slice(5)));
+      // 還沒結束的期間（今年、或本月）只比到去年同一天，才公平
+      const partial = sameYear && (!f.m || +f.m === +t.slice(5, 7));
+      const prev = S.rows.filter(r => r.date.slice(0, 4) === py && (!f.m || +r.date.slice(5, 7) === +f.m) && matchTC(r) && (!partial || r.date.slice(5) <= t.slice(5)));
       if (prev.length) {
         const diff = total - prev.length;
-        d = (sameYear && !f.m ? '去年同期 ' : '前一年 ') + fmt(prev.length) + ' 件，' + (diff >= 0 ? '增加 ' : '減少 ') + fmt(Math.abs(diff)) + ' 件（' + (diff >= 0 ? '+' : '−') + Math.abs(diff / prev.length * 100).toFixed(0) + '%）';
+        d = (partial ? '去年同期 ' : f.m ? '去年同月 ' : '前一年 ') + fmt(prev.length) + ' 件，' + (diff >= 0 ? '增加 ' : '減少 ') + fmt(Math.abs(diff)) + ' 件（' + (diff >= 0 ? '+' : '−') + Math.abs(diff / prev.length * 100).toFixed(0) + '%）';
       }
     }
     $('#kTotalD').textContent = d;
     const units = countBy(rows, r => r.unit);
     $('#kUnits').textContent = fmt(units.length);
     $('#kUnitsD').textContent = units.length ? '最多：' + units[0][0] + '（' + fmt(units[0][1]) + ' 件）' : '';
-    const span = monthsSpan(rows);
-    $('#kAvg').textContent = fmt(Math.round(total / span));
-    $('#kAvgD').textContent = '以 ' + span + ' 個月計算';
+    // 每年平均每月：選的那一年總件數 ÷ 月數（今年算到本月）
+    const span = monthsOfYear(yr);
+    $('#kAvgL').textContent = f.y ? f.y + ' 年平均每月' : '每年平均每月';
+    $('#kAvg').textContent = fmt(Math.round(yr.length / span));
+    $('#kAvgD').textContent = yLabel + '共 ' + fmt(yr.length) + ' 件 ÷ ' + span + ' 個月';
     const replied = rows.filter(r => r.status === REPLIED).length;
     $('#kPend').textContent = fmt(total - replied);
     $('#kPendD').textContent = '已回覆 ' + fmt(replied) + ' 件' + (total ? '（' + (replied / total * 100).toFixed(0) + '%）' : '');
 
-    renderTrend(rows);
-    barList($('#byUnit'), units, total, {
+    renderTrend();
+    // 以下都是整年度：點了跳到紀錄頁時帶「全部月份」
+    const yUnits = countBy(yr, r => r.unit), yTotal = yr.length;
+    barList($('#byUnit'), yUnits, yTotal, {
       limit: 15, all: S.unitShowAll, sub: k => (S.unitMap[k] && S.unitMap[k].type) || '',
-      onPick: k => jumpList({ u: k }), onMore: () => { S.unitShowAll = !S.unitShowAll; renderStats(); }
+      onPick: k => jumpList({ u: k, m: '' }), onMore: () => { S.unitShowAll = !S.unitShowAll; renderStats(); }
     });
-    barList($('#byCat'), countBy(rows, r => r.category), total, { onPick: k => jumpList({ c: k }) });
-    barList($('#byType'), countBy(rows, typeOf), total, { onPick: k => jumpList({ t: k }) });
-    barList($('#byOwner'), countBy(rows, r => r.owner || '（未填）'), total, {
-      limit: 12, all: S.ownerShowAll, onPick: k => jumpList({ o: k === '（未填）' ? '' : k }),
-      onMore: () => { S.ownerShowAll = !S.ownerShowAll; renderStats(); }
-    });
-    barList($('#byRef'), countBy(rows, r => r.referrer), rows.filter(r => r.referrer).length, { limit: 12, onPick: k => jumpList({ q: k }) });
-    renderCross(rows, units);
-    renderYearCmp();
-    renderRepeat(rows);
+    barList($('#byCat'), countBy(yr, r => r.category), yTotal, { onPick: k => jumpList({ c: k, m: '' }) });
+    barList($('#byType'), countBy(yr, typeOf), yTotal, { onPick: k => jumpList({ t: k, m: '' }) });
+    renderCross(yr, yUnits);
+    renderRepeat(yr);
   }
   ['st', 'sc'].forEach(id => $('#' + id).addEventListener('change', e => { S.sf[{ st: 't', sc: 'c' }[id]] = e.target.value; renderStats(); }));
   $('#printBtn').addEventListener('click', () => window.print());
 
-  function renderTrend(rows) {
-    const f = S.sf, host = $('#trend');
-    let keys, labels, title;
-    if (f.y && f.m) {
-      const days = new Date(+f.y, +f.m, 0).getDate();
-      keys = Array.from({ length: days }, (_, i) => f.y + '-' + pad2(+f.m) + '-' + pad2(i + 1));
-      labels = keys.map((k, i) => (i === 0 || (i + 1) % 5 === 0) ? String(i + 1) : '');
-      title = f.y + ' 年 ' + f.m + ' 月每日請託件數';
-    } else if (f.y) {
-      keys = Array.from({ length: 12 }, (_, i) => f.y + '-' + pad2(i + 1));
-      labels = keys.map((k, i) => (i + 1) + '月');
-      title = f.y + ' 年每月請託件數';
-    } else {
-      const ms = Array.from(new Set(rows.map(r => r.date.slice(0, 7)))).sort();
-      keys = [];
-      if (ms.length) {
-        let [y, m] = ms[0].split('-').map(Number);
-        const [y2, m2] = ms[ms.length - 1].split('-').map(Number);
-        while (y < y2 || (y === y2 && m <= m2)) { keys.push(y + '-' + pad2(m)); m++; if (m > 12) { m = 1; y++; } }
-      }
-      labels = keys.map(k => k.slice(5) === '01' ? k.slice(0, 4) : '');
-      title = '每月請託件數（全部年份）';
-    }
-    $('#trendTitle').textContent = title;
-    const len = keys[0] ? keys[0].length : 7;
-    const m = new Map(); rows.forEach(r => { const k = r.date.slice(0, len); m.set(k, (m.get(k) || 0) + 1); });
-    const vals = keys.map(k => m.get(k) || 0);
-    const max = Math.max(1, ...vals);
-    const step = niceStep(max);
-    const top = Math.ceil(max / step) * step;
+  // 各年每月：同一個月份並排比較最近 4 年；年份由淺到深（今年最深）。下方附完整數字表。
+  function renderTrend() {
+    const host = $('#trend'), t = today(), ty = +t.slice(0, 4), tm = +t.slice(5, 7);
+    const ys = years().slice().reverse().slice(-4).map(Number);
+    if (!ys.length) { host.innerHTML = '<div class="empty">還沒有資料</div>'; return; }
+    const cnt = {};
+    S.rows.forEach(r => { if (!matchTC(r)) return; const k = r.date.slice(0, 7); cnt[k] = (cnt[k] || 0) + 1; });
+    const val = (y, m) => cnt[y + '-' + pad2(m)] || 0;
+    const future = (y, m) => y > ty || (y === ty && m > tm);
+    const ongoing = (y, m) => y === ty && m === tm;
+    const color = i => 'var(--yr' + (i + 4 - ys.length) + ')';
+    let max = 1;
+    ys.forEach(y => { for (let m = 1; m <= 12; m++) if (!future(y, m)) max = Math.max(max, val(y, m)); });
+    const step = niceStep(max), top = Math.ceil(max / step) * step;
     let grid = '';
     for (let v = 0; v <= top; v += step) grid += `<div class="grid${v === 0 ? ' base' : ''}" style="bottom:${(v / top * 100).toFixed(2)}%"><span class="num">${v}</span></div>`;
-    host.innerHTML = keys.length ? `<div class="cols">${grid}<div class="cols-in">${keys.map((k, i) => `<div class="col" data-k="${k}" data-v="${vals[i]}"><div class="b" style="height:${(vals[i] / top * 100).toFixed(2)}%"></div></div>`).join('')}</div></div><div class="col-labels">${labels.map(l => `<span>${esc(l)}</span>`).join('')}</div>` : '<div class="empty">這段期間沒有資料</div>';
-    $$('.col', host).forEach(c => {
-      const k = c.dataset.k, label = k.length === 10 ? k.replace(/-/g, '/') : k.slice(0, 4) + ' 年 ' + (+k.slice(5)) + ' 月';
-      c.addEventListener('mouseenter', e => showTip(e, `<b>${esc(label)}</b>　${fmt(c.dataset.v)} 件`));
-      c.addEventListener('mouseleave', hideTip);
-      c.addEventListener('click', () => {
-        hideTip();
-        if (k.length === 10) jumpList({ y: k.slice(0, 4), m: String(+k.slice(5, 7)), day: k });
-        else jumpList({ y: k.slice(0, 4), m: String(+k.slice(5, 7)) });
-      });
+    const months = Array.from({ length: 12 }, (_, i) => i + 1);
+    const hasOngoing = ys.indexOf(ty) >= 0;
+    const legend = `<div class="glegend">${ys.map((y, i) => `<span><i style="background:${color(i)}"></i>${y} 年</span>`).join('')}${hasOngoing ? `<span><i class="on" style="background:${color(ys.indexOf(ty))}"></i>${tm} 月進行中（還沒結束）</span>` : ''}</div>`;
+    const groups = months.map(m => `<div class="gcol">${ys.map((y, i) => future(y, m)
+      ? '<span class="gb none"></span>'
+      : `<span class="gb${ongoing(y, m) ? ' on' : ''}" data-y="${y}" data-m="${m}" data-v="${val(y, m)}" style="height:${(val(y, m) / top * 100).toFixed(2)}%;background:${color(i)}"></span>`).join('')}</div>`).join('');
+    const yTot = y => months.reduce((s, m) => s + (future(y, m) ? 0 : val(y, m)), 0);
+    const table = `<div class="tbl-wrap"><table class="ytbl"><thead><tr><th>年份</th>${months.map(m => `<th>${m}月</th>`).join('')}<th>合計</th></tr></thead><tbody>${ys.slice().reverse().map(y => {
+      const i = ys.indexOf(y);
+      return `<tr><th><i style="background:${color(i)}"></i>${y} 年</th>${months.map(m => future(y, m) ? '<td class="na">–</td>' : `<td class="num${ongoing(y, m) ? ' on' : ''}">${fmt(val(y, m))}</td>`).join('')}<td class="num tot">${fmt(yTot(y))}</td></tr>`;
+    }).join('')}</tbody></table></div>`;
+    host.innerHTML = legend + `<div class="cols">${grid}<div class="gcols-in">${groups}</div></div><div class="col-labels">${months.map(m => `<span>${m}月</span>`).join('')}</div>` + table;
+    $$('.gb[data-y]', host).forEach(b => {
+      const y = b.dataset.y, m = b.dataset.m;
+      b.addEventListener('mouseenter', e => showTip(e, `<b>${y} 年 ${m} 月</b>　${fmt(b.dataset.v)} 件${ongoing(+y, +m) ? '（進行中）' : ''}`));
+      b.addEventListener('mouseleave', hideTip);
+      b.addEventListener('click', () => { hideTip(); jumpList({ y, m }); });
     });
   }
   function niceStep(max) {
@@ -1347,19 +1373,6 @@
     rows.forEach(r => { if (top.indexOf(r.unit) < 0) return; const k = r.unit + '|' + r.category; m[k] = (m[k] || 0) + 1; max = Math.max(max, m[k]); });
     $('#cross').innerHTML = `<table class="heat"><thead><tr><th></th>${cats.map(c => `<th>${esc(c)}</th>`).join('')}<th class="tot">合計</th></tr></thead><tbody>${top.map(u => `<tr><th title="${esc(u)}">${esc(u)}</th>${cats.map(c => heatCell(m[u + '|' + c], max)).join('')}<td class="tot num">${fmt(units.find(x => x[0] === u)[1])}</td></tr>`).join('')}</tbody></table>`;
   }
-  $$('[data-ydim]').forEach(b => b.addEventListener('click', () => { S.ydim = b.dataset.ydim; $$('[data-ydim]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); renderYearCmp(); }));
-  function renderYearCmp() {
-    const f = S.sf, card = $('#yearCard');
-    const ys = years().slice().reverse();
-    if (ys.length < 2) { card.hidden = true; return; }
-    card.hidden = false;
-    const rows = S.rows.filter(r => (!f.m || +r.date.slice(5, 7) === +f.m) && (!f.t || typeOf(r) === f.t) && (!f.c || r.category === f.c));
-    const dimFn = S.ydim === 'unit' ? (r => r.unit) : S.ydim === 'category' ? (r => r.category) : typeOf;
-    const keys = countBy(rows, dimFn).slice(0, S.ydim === 'unit' ? 15 : 30).map(x => x[0]);
-    const m = {}, yt = {}; let max = 0;
-    rows.forEach(r => { const y = r.date.slice(0, 4), k = dimFn(r); yt[y] = (yt[y] || 0) + 1; if (keys.indexOf(k) < 0) return; const kk = k + '|' + y; m[kk] = (m[kk] || 0) + 1; max = Math.max(max, m[kk]); });
-    $('#yearCmp').innerHTML = `<table class="heat"><thead><tr><th></th>${ys.map(y => `<th>${y}${f.m ? ' 年 ' + f.m + ' 月' : ''}</th>`).join('')}</tr></thead><tbody>${keys.map(k => `<tr><th title="${esc(k)}">${esc(k)}</th>${ys.map(y => heatCell(m[k + '|' + y], max)).join('')}</tr>`).join('')}<tr><th class="tot">全部合計</th>${ys.map(y => `<td class="tot num">${fmt(yt[y] || 0)}</td>`).join('')}</tr></tbody></table>` + (S.ydim === 'unit' ? '<p class="sub" style="margin:8px 0 0">依總件數取前 15 個單位</p>' : '');
-  }
   function renderRepeat(rows) {
     const m = new Map();
     rows.forEach(r => {
@@ -1369,8 +1382,9 @@
       e.n++; e.units.add(r.unit); if (r.date > e.last) e.last = r.date;
       m.set(k, e);
     });
-    const list = Array.from(m.values()).filter(e => e.n >= 2).sort((a, b) => b.n - a.n || (b.last > a.last ? 1 : -1)).slice(0, 15);
-    $('#repeat').innerHTML = list.length ? `<table class="plain"><thead><tr><th>病患</th><th class="n">次數</th><th>請託單位</th><th>最近</th></tr></thead><tbody>${list.map(e => `<tr style="cursor:pointer" data-q="${esc(e.name)}"><td style="white-space:nowrap">${esc(e.name)}</td><td class="n num">${e.n}</td><td>${esc(Array.from(e.units).join('、'))}</td><td class="num" style="white-space:nowrap">${esc(e.last)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">這段期間沒有重複請託的病患</div>';
+    const list = Array.from(m.values()).filter(e => e.n >= 2).sort((a, b) => b.n - a.n || (b.last > a.last ? 1 : -1)).slice(0, 10);
+    const unitTxt = s => { const a = Array.from(s); return a.slice(0, 2).join('、') + (a.length > 2 ? ' 等 ' + a.length + ' 個單位' : ''); };
+    $('#repeat').innerHTML = list.length ? `<table class="plain"><thead><tr><th>病患</th><th class="n">次數</th><th>請託單位</th><th>最近</th></tr></thead><tbody>${list.map(e => `<tr style="cursor:pointer" data-q="${esc(e.name)}"><td style="white-space:nowrap">${esc(e.name)}</td><td class="n num">${e.n}</td><td title="${esc(Array.from(e.units).join('、'))}">${esc(unitTxt(e.units))}</td><td class="num" style="white-space:nowrap">${esc(e.last)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">這段期間沒有重複請託的病患</div>';
     $$('#repeat tr[data-q]').forEach(tr => tr.addEventListener('click', () => jumpList({ q: tr.dataset.q })));
   }
 
@@ -1435,10 +1449,31 @@
   });
 
   /* ================= 啟動 ================= */
+  // 通行碼只記住 8 小時（從輸入通行碼起算）；超過就要重新輸入，網頁一直開著也一樣
+  const REMEMBER_MS = 8 * 60 * 60 * 1000;
+  const loginExpired = () => { const at = Number(store.get('passAt')) || 0; return !at || Date.now() - at > REMEMBER_MS; };
+  function expireIfNeeded() {
+    if (!S.pass || !loginExpired()) return;
+    logout();
+    $('#loginErr').textContent = '登入已超過 8 小時，請重新輸入通行碼。';
+  }
+  setInterval(expireIfNeeded, 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) expireIfNeeded(); });
+
+  // 這台電腦記住了通行碼：先顯示「正在登入…」，不顯示輸入欄，避免還在打字時就被自動登入
+  if (store.get('pass') && loginExpired()) {
+    store.set('pass', ''); store.set('passAt', '');
+    $('#loginErr').textContent = '登入已超過 8 小時，請重新輸入通行碼。';
+  }
   const saved = store.get('pass');
   if (saved) {
     S.pass = saved;
-    api('apiLogin').then(enterApp).catch(() => { store.set('pass', ''); S.pass = ''; $('#passInput').focus(); });
+    $('#loginFields').hidden = true; $('#loginChecking').hidden = false;
+    api('apiLogin').then(enterApp).catch(err => {
+      if (/通行碼/.test(err.message)) { store.set('pass', ''); S.pass = ''; $('#loginErr').textContent = '通行碼已更換，請輸入新的通行碼。'; }
+      else $('#loginErr').textContent = err.message;
+      showLoginFields();
+    });
   } else {
     $('#passInput').focus();
   }
